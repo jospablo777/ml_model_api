@@ -1,0 +1,77 @@
+[project]
+name = "ml-model-api"
+version = "1.0.0"
+description = "A FastAPI microservice that predicts bike rentals with CatBoost"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "José P. Barrantes" }]
+requires-python = ">=3.14"
+
+# What the API needs to run. The image installs this list and nothing else.
+dependencies = [
+    "catboost>=1.2.10",
+    "fastapi>=0.169.1",
+    "holidays>=0.111",
+    "numpy>=2.5.5",
+    "polars>=2.2.0",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[dependency-groups]
+# uv sync installs this group by default
+dev = [
+    "fastapi[standard]>=0.169.1", # The fastapi dev command
+    "httpx2>=2.18.2",             # The TestClient of Starlette needs it
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+# uv sync --group notebook
+notebook = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "shap>=0.54.1",
+    "ucimlrepo>=0.0.7",
+]
+
+[tool.uv]
+# The code runs from the root of the repository, so there is no package to build
+package = false
+# The exclusions of a single package need this version of uv
+required-version = ">=0.11.25"
+# CatBoost asks for these three libraries to draw charts. The API doesn't draw, and
+# without this line they travel inside the image.
+exclude-dependencies = [
+    { package = { name = "catboost" }, dependencies = ["graphviz", "matplotlib", "plotly"] },
+]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.ruff]
+line-length = 100
+# The notebook keeps the style of an exploration
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# This test reads the message of the error, so a broad exception is fine there
+"tests/test_unit.py" = ["PT011"]
+
+[tool.ty.src]
+# The tests send wrong values on purpose, and a type checker would complain about them
+include = ["app", "training"]
+
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["."]
+# A warning of a library is the first notice that something will break in its next version
+filterwarnings = ["error"]
