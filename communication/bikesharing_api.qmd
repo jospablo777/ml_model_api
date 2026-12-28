@@ -64,7 +64,7 @@ all_hours = read_hours()
 hours = good_hours(all_hours)
 ```
 
-![](img/pondering_orb_meme.png){fig-alt="The meme of the wizard who ponders his orb. The wizard is the client, the orb is the API, and inside of the orb there is some prediction." loading="eager"}
+![](img/pondering_orb_meme.webp){fig-alt="The meme of the wizard who ponders his orb. The wizard is the client, the orb is the API, and inside of the orb there is some prediction." loading="eager"}
 
 ## An accesible inference system
 
@@ -1864,4 +1864,4 @@ The logos of the diagrams are from [Simple Icons](https://simpleicons.org/), and
 This work was possible thanks to Little Mai, my home office manager. She is always full of support and fresh ideas, a best in class professional—setting the gold standard in both dedication and cuteness. From offering moral support to keeping me on schedule (and occasionally demanding breaks), Little Mai has been an indispensable part of this journey. 
 
 
-![Little Mai](img/Little_Mai.png){fig-alt="Little Mai, a small cream-colored dog dressed as an elf. She stands on two books, Microservice APIs and Docker Deep Dive, and looks at the camera." width="1080" height="1050"}
+![Little Mai](img/Little_Mai.webp){fig-alt="Little Mai, a small cream-colored dog dressed as an elf. She stands on two books, Microservice APIs and Docker Deep Dive, and looks at the camera." width="1080" height="1050"}

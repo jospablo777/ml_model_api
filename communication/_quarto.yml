@@ -15,6 +15,7 @@ website:
   favicon: img/favicon.png
   open-graph:
     description: "Put a machine learning model in production with FastAPI, Docker and GitHub Actions, and see how it explains its predictions and how it ages."
+    # The article has a lighter copy in WebP, and we couldn't confirm that every site reads it in a preview
     image: img/pondering_orb_meme.png
   back-to-top-navigation: true
   search: false
