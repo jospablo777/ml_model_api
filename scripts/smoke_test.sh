@@ -22,6 +22,10 @@ until [ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" = h
 done
 
 url="http://$(docker port "$container" 80)"
+# Docker can open the port of the computer a second after the container is healthy
+curl --silent --output /dev/null --retry 10 --retry-delay 1 --retry-connrefused "$url/health" ||
+    fail "$url doesn't answer"
+
 request='{"season": "Summer", "mnth": "June", "hr": 14, "holiday": "No", "weekday": "Monday",
     "workingday": "Yes", "weathersit": 1, "temp": 0.78, "atemp": 0.697, "hum": 0.43,
     "windspeed": 0.2537}'
