@@ -1758,9 +1758,9 @@ So we wouldn't put a training in the calendar and forget about it. The new model
 The repo has the code and our metrics. The trips aren't there, because their [license](https://capitalbikeshare.com/data-license-agreement) lets us analyze them and doesn't let us publish them again as our own data set. These commands download them and repeat the test:
 
 ```bash
-python -m monitoring.reality 2013  # 1.6 GB of trips, and the weather of the airport
-python -m monitoring.report        # the two numbers of each month, and the alarm
-python -m monitoring.policies      # the three answers, with 167 trainings
+python -m monitoring.reality   # 2 GB, with the trips and the weather of the airport
+python -m monitoring.report    # the two numbers of each month, and the alarm
+python -m monitoring.policies  # the three answers, with 167 trainings
 ```
 
 

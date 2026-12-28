@@ -373,9 +373,9 @@ Capital Bikeshare publishes [all its trips](https://capitalbikeshare.com/system-
 The alarm rings in February 2013, two months after its last lesson. These commands repeat the test:
 
 ```bash
-python -m monitoring.reality 2013  # Downloads 1.6 GB of trips, and the weather of the airport
-python -m monitoring.report        # The two numbers of each month, and the alarm
-python -m monitoring.policies      # Three answers to the alarm, with 167 trainings
+python -m monitoring.reality   # Downloads 2 GB, with the trips and the weather of the airport
+python -m monitoring.report    # The two numbers of each month, and the alarm
+python -m monitoring.policies  # Three answers to the alarm, with 167 trainings
 ```
 
 ## Tests
@@ -398,7 +398,7 @@ uv run --group article quarto render communication     # The article, in docs/
 uv run communication/diagrams/draw.py                  # The diagrams
 ```
 
-The article needs [Quarto](https://quarto.org/docs/get-started/) (we use the version 1.11).
+The notebook saves its model over `predictive_models/catboost_model_19Dec2024.cbm`, and `git restore` brings back the one of the repo. The article needs [Quarto](https://quarto.org/docs/get-started/) (we use the version 1.11).
 
 ## Licenses
 

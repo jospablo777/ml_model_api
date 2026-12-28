@@ -1,14 +1,13 @@
 """What happened after the data of UCI: the public trips and the weather of the airport.
 
-python -m monitoring.reality 2013   from that year to the last month that exists
+python -m monitoring.reality   (it downloads 2 GB)
 
-It downloads 1.6 GB for those years, and keeps a table with one row for each hour. The license of
-the trips lets us analyze them, and it doesn't let us publish them as our own data set
+It keeps a table with one row for each hour, from 2011 to the last month that exists. The license
+of the trips lets us analyze them, and it doesn't let us publish them as our own data set
 (https://capitalbikeshare.com/data-license-agreement). So the table stays in this computer, and
 the repo only has our metrics.
 """
 
-import argparse
 import io
 import re
 import zipfile
@@ -19,6 +18,10 @@ import polars as pl
 
 DOWNLOADS = Path(__file__).with_name("downloads")
 HOURS_FILE = DOWNLOADS / "hours.parquet"
+
+# The test begins in 2013, and monitoring/policies.py learns from the two years before each month.
+# Without 2011 and 2012, it has nothing to learn from in its first month
+FIRST_YEAR = 2011
 
 TRIPS = "https://s3.amazonaws.com/capitalbikeshare-data/"
 # The reports of Reagan National Airport (NOAA, Global Historical Climatology Network hourly)
@@ -38,11 +41,11 @@ def download(url: str) -> bytes:
         return response.read()
 
 
-def trip_files(since: int) -> list[str]:
+def trip_files() -> list[str]:
     """One file for each year until 2017, and one for each month since 2018."""
     listing = download(TRIPS).decode()
     names = re.findall(r"<Key>(\d+-capitalbikeshare-tripdata\.zip)</Key>", listing)
-    return sorted(name for name in names if int(name[:4]) >= since)
+    return sorted(name for name in names if int(name[:4]) >= FIRST_YEAR)
 
 
 def count_trips(zipped: bytes) -> pl.DataFrame:
@@ -92,10 +95,10 @@ def read_weather(reports: bytes) -> pl.DataFrame:
     )  # fmt: skip
 
 
-def build(since: int) -> pl.DataFrame:
+def build() -> pl.DataFrame:
     """Download what is missing, and join the trips and the weather of each hour."""
     DOWNLOADS.mkdir(exist_ok=True)
-    files = trip_files(since)
+    files = trip_files()
     trips = []
     for name in files:
         # We keep the count of each file, so the next month only downloads the new one
@@ -107,7 +110,7 @@ def build(since: int) -> pl.DataFrame:
 
     # A trip can begin in the last minutes of a month and be in the file of the next one
     rentals = pl.concat(trips).group_by("starts_at").agg(pl.col("rentals").sum())
-    years = range(since, int(files[-1][:4]) + 1)
+    years = range(FIRST_YEAR, int(files[-1][:4]) + 1)
     weather = pl.concat(read_weather(download(WEATHER.format(year=year))) for year in years)
 
     # An hour without trips doesn't appear in the files, and it happened too
@@ -115,7 +118,7 @@ def build(since: int) -> pl.DataFrame:
         {"starts_at": pl.datetime_range(*rentals["starts_at"].sort()[[0, -1]], "1h", eager=True)}
     )
     hours = (
-        hours.filter(pl.col("starts_at").dt.year() >= since)
+        hours.filter(pl.col("starts_at").dt.year() >= FIRST_YEAR)
         .join(rentals, on="starts_at", how="left")
         .with_columns(pl.col("rentals").fill_null(0))
         .join(weather, on="starts_at", how="left")
@@ -128,6 +131,4 @@ def build(since: int) -> pl.DataFrame:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Download what happened in each hour")
-    parser.add_argument("since", type=int, help="first year, like 2013")
-    build(parser.parse_args().since)
+    build()

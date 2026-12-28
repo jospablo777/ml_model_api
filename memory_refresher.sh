@@ -35,8 +35,8 @@ python -m training.train 2.1.0
 python -m training.promote 2.1.0
 python -m training.promote --rollback
 
-# Compares the predictions with what happened after 2012. The first one downloads 1.6 GB
-python -m monitoring.reality 2013
+# Compares the predictions with what happened after 2012. The first one downloads 2 GB
+python -m monitoring.reality
 python -m monitoring.report
 python -m monitoring.policies
 

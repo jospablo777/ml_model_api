@@ -7,7 +7,7 @@ import polars as pl
 import pytest
 
 from monitoring import policies
-from monitoring.reality import PRESENT_WEATHER, count_trips, read_weather
+from monitoring.reality import FIRST_YEAR, PRESENT_WEATHER, count_trips, read_weather
 from monitoring.report import compare
 from training.data import good_hours, read_hours
 from training.recipes import POISSON
@@ -101,3 +101,8 @@ def test_the_policies_only_know_what_was_published(hours, monkeypatch):
 
     assert february(quiet(date(2013, 1, 1))) == february(moved)
     assert february(quiet(date(2012, 12, 1))) != february(moved)
+
+
+def test_the_first_month_has_two_years_to_learn_from(new_model):
+    first_month_to_test = 12 * (new_model.metadata.last_hour.year + 1)
+    assert first_month_to_test - 12 * FIRST_YEAR >= policies.MONTHS_TO_LEARN
