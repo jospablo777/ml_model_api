@@ -325,7 +325,7 @@ curl -X POST "http://127.0.0.1:8000/v2/explain" \
 
 The answer has a summary for a person who doesn't work with models:
 
-> We expect 254 bikes on Monday, June 25, 2012 at 14:00, and between 174 and 348 in 9 of each 10 hours like this one. The model expects 283 in the average hour of June 2012. From there, the day (Monday, working day) takes away 61, and the hour (14:00) adds 21.
+> We expect 254 bikes on Monday, June 25, 2012 at 14:00, and between 175 and 348 in 9 of each 10 hours like this one. The model expects 283 in the average hour of June 2012. From there, the day (Monday, working day) takes away 61, and the hour (14:00) adds 21.
 
 It also has the bikes of each group of inputs, the prediction with other weather, the rentals of similar hours, and the limits of the explanation. The contributions describe the model, and they don't prove what causes the rentals.
 

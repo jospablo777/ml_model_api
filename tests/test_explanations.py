@@ -37,10 +37,10 @@ def test_the_contributions_add_up_to_the_prediction(version, position, request):
 
 @pytest.mark.parametrize("hour", HOURS, ids=lambda hour: f"{hour.starts_at:%Y-%m-%d}")
 def test_the_answer_adds_up_too(hour, new_model):
-    answer = explain(hour, new_model)
-    total = answer.average_hour + sum(part.bikes for part in answer.contributions)
-    # The answer has one decimal, and six rounded numbers can move the sum by 0.3
-    assert total == pytest.approx(answer.prediction.rentals, abs=0.3)
+    answer = explain(hour, new_model).model_dump(mode="json")
+    total = answer["average_hour"] + sum(part["bikes"] for part in answer["contributions"])
+    # The JSON has one decimal, and six rounded numbers can move the sum by 0.3
+    assert total == pytest.approx(answer["prediction"]["rentals"], abs=0.3)
 
 
 # We wrote the formula of Shapley ourselves, so we compare it with a program that we didn't write
@@ -103,6 +103,6 @@ def test_an_impossible_hour_has_no_similar_ones(new_model):
 
 def test_the_summary_says_when_the_model_guesses(new_model):
     known, unknown = (explain(HOURS[i], new_model).summary for i in (0, 3))
-    assert "254 bikes on Monday, June 25, 2012 at 14:00" in known
+    assert "254 bikes on Monday, June 25, 2012 at 14:00, and between 175 and 348" in known
     assert "doesn't know" not in known
     assert "doesn't know how much the service changed" in unknown

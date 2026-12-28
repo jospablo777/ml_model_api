@@ -1,10 +1,12 @@
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import AfterValidator, BaseModel, Field
+from pydantic import BaseModel, Field, PlainSerializer
 
-# With an interval of 170 bikes, the 14 decimals of the model only make the answer harder to read
-Bikes = Annotated[float, AfterValidator(lambda bikes: round(bikes, 1))]
+# With an interval of 170 bikes, the 14 decimals of the model only make the answer harder to read.
+# Only the JSON is rounded. The summary has its own rounding, and two of them in a row turn 174.53
+# into 174.5 and then into 174
+Bikes = Annotated[float, PlainSerializer(lambda bikes: round(bikes, 1), return_type=float)]
 
 
 class Predictions(BaseModel):
