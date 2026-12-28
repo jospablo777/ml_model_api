@@ -5,6 +5,8 @@ project:
     - bikesharing_api.qmd
   resources:
     - /index.html # It sends the visitors of the main page to the article
+    - /interactive/*.js*
+    - "!/interactive/answer.js" # Only the render uses it
   post-render: styles/remove_icon_font.lua
 
 website:

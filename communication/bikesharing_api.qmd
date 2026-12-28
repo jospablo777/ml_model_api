@@ -20,10 +20,12 @@ format:
     grid:
       body-width: 860px
     theme:
-      light: [cosmo, styles/common.scss, styles/light.scss]
-      dark: [cosmo, styles/common.scss, styles/dark.scss]
+      light: [cosmo, styles/common.scss, styles/tools.scss, styles/light.scss]
+      dark: [cosmo, styles/common.scss, styles/tools.scss, styles/dark.scss]
     respect-user-color-scheme: true
     css: fonts/fonts.css
+    include-after-body:
+      text: <script type="module" src="interactive/start.js"></script>
     syntax-highlighting:
       light: styles/code-light.theme
       dark: styles/code-dark.theme
@@ -55,6 +57,7 @@ sys.path.insert(0, "..")
 
 import article
 import charts
+import tools
 from training.data import good_hours, read_hours
 
 all_hours = read_hours()
@@ -689,7 +692,15 @@ article.show_json(article.ask("/predict", [article.REQUEST | {"hr": 24, "holiday
 
 `pointer` is the place of each value: `#/0/hr` is the field `hr` of the first object. The answer has all the mistakes together, so the client can correct them in one trip. The code of this part is in [`app/errors.py`](https://github.com/jospablo777/ml_model_api/blob/main/app/errors.py).
 
-<!-- the tool to break the request -->
+Your turn. Each value of this request is a list, and the lists have some traps. Break the request, and read what the API says about it (these are its real answers, because our code asked it for all of them):
+
+```{python}
+#| label: break-request
+#| output: asis
+tools.break_request()
+```
+
+There are two surprises in it. `"14"` is a text, and the request works, because Pydantic converts it to a number. And in the Sunday at work each value is right by itself, so the error comes from our rule for several fields, and its `pointer` is the whole object.
 
 With the core functionality of our FastAPI application in place, (i.e., the `/predict` endpoint for serving predictions), it's time to focus on deployment and automation. While building a robust application is essential, ensuring that it can be reliably tested, built, and deployed is equally important. This is where Continuous Integration (CI) and Continuous Delivery (CD) come into play.
 
@@ -1584,7 +1595,55 @@ def test_the_contributions_add_up_to_the_prediction(version, position, request):
 
 Another test compares our Shapley values with the ones of CatBoost, because we wrote the formula ourselves and we don't trust ourselves that much. If you want to go deeper, Christoph Molnar explains these methods and many others in "Interpretable Machine Learning", and you can read it [for free](https://christophm.github.io/interpretable-ml-book/).
 
-<!-- the tool to ask the model -->
+### Ask the model yourself
+
+You probably have other questions, and this page doesn't have a server that can answer them. Our model is small enough to come to you. Each one of its 1,000 trees has three questions, like "is the hour greater than 6.5?", and the three replies choose one of its eight leaves. A leaf is a number, and the sum of the thousand leaves gives the prediction. CatBoost uses [symmetric trees](https://catboost.ai/docs/en/concepts/parameter-tuning#tree-growing-policy), where all the branches of a level ask the same question, and they predict about 10 times faster than the other trees. This is all the JavaScript that your browser needs to repeat their work:
+
+File: [`communication/interactive/model.js`](https://github.com/jospablo777/ml_model_api/blob/main/communication/interactive/model.js)
+```javascript
+// --snip--
+
+  // Reply to all the questions of the trees, like "is the hour greater than 6.5?"
+  reply(inputs) {
+    return this.questions.map(([input, limit]) => Number(inputs[input] > limit));
+  }
+
+  // Each tree has three questions, and the three replies choose one of its eight leaves
+  count(replies) {
+    const { trees, leaves } = this;
+    let sum = 0;
+    for (let tree = 0; tree < trees.length / 3; tree++) {
+      const first = replies[trees[3 * tree]];
+      const second = replies[trees[3 * tree + 1]];
+      const third = replies[trees[3 * tree + 2]];
+      sum += leaves[8 * tree + first + 2 * second + 4 * third];
+    }
+    return Math.exp(sum); // The model learned with logarithms, and we want bikes
+  }
+
+// --snip--
+```
+
+Choose a day of 2011 or 2012, move the hour, and change the sky or the temperature. With your first change, the browser downloads the trees and the hours of those two years (100 KB). Its answers are the ones of `/v2/explain`, because our code asks both of them the same questions each time that it renders this page.
+
+```{python}
+#| label: ask-model
+#| output: asis
+tools.ask_model()
+```
+
+The red dots are the real rentals. The model studied those days, so this isn't an exam, and there are still days that it doesn't understand. On August 23, 2011, an earthquake shook Washington[^quake], and people rented 651 bikes at 14:00, where the model expects 196. Look at its explanation: it talks about the hour, the sky and the temperature of a normal Tuesday. An explanation only has what the model received, and nobody told it about the earthquake.
+
+[^quake]: Of magnitude 5.8, at 13:51, [according to the USGS](https://earthquake.usgs.gov/earthquakes/eventpage/se609212). Capital Bikeshare counted 1,246 trips between 14:00 and 16:00 of that day ([Streetsblog](https://nyc.streetsblog.org/2011/08/25/natural-disaster-open-thread)), and our data has 1,252.
+
+```{python}
+#| include: false
+day = hours.filter(pl.col("starts_at").is_between(datetime(2011, 8, 23, 14), datetime(2011, 8, 23, 15)))
+article.check("651", day["rentals"][0])
+article.check("1,252", day["rentals"].sum())
+quake = article.ask("/v2/predict", [article.HOUR | {"starts_at": "2011-08-23T14:00:00", "temperature_c": 25.8, "humidity_percent": 30, "wind_kmh": 6}])
+article.check("196", quake["predictions"][0]["rentals"])
+```
 
 
 ## When the world changes

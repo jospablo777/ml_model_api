@@ -3,3 +3,6 @@
 
 # Quarto draws the charts again in each render
 /img/charts/
+
+# The trees and the hours for the tool come from the model, also in each render
+/interactive/ask_model.json
