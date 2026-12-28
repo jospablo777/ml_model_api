@@ -1773,7 +1773,7 @@ I hope that in future tutorials and practical projects we can deep dive more in 
 - **Model Monitoring:** continuously tracking model performance in production (ours runs by hand) to detect data drift, monitor accuracy, and ensure reliability over time.
 - **Automated Retraining in CI/CD:** incorporating automatic model retraining pipelines into the CI/CD process to seamlessly update models based on new data.
 - **Model Versioning:** managing multiple versions of models in a registry (ours is a folder) to track changes, enable rollbacks when necessary, and ensure reproducibility in machine learning workflows.
-- **Feature Stores:** centralizing feature engineering pipelines to create reusable, consistent features for training and inference. You can begin with [this tutorial](https://jospablo777.github.io/time_series_feature_store/).
+- **Feature Stores:** centralizing feature engineering pipelines to create reusable, consistent features for training and inference. You can begin with [this tutorial](https://jospablo777.github.io/time_series_feature_store/tutorial.html).
 
 These practices are at the heart of MLOps and represent the next steps toward creating robust, scalable, and maintainable machine learning systems. Stay tuned for more in-depth tutorials and practical projects that will dive into these topics!
 

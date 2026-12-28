@@ -1803,7 +1803,7 @@ tests/test_monitoring.py ......                                                 
 tests/test_training.py .........                                                         [ 86%]
 tests/test_unit.py ...........                                                           [100%]
 
-====================================== 79 passed in 2.89s ======================================</code></pre>
+====================================== 79 passed in 3.13s ======================================</code></pre>
 </div>
 <p>All six sets of tests were successful.</p>
 <p>By running these tests, we gain confidence that the model pipeline is intact and ready for deployment. While further evaluation of the model’s predictions may require additional analysis by data scientists, our automated tests ensure that the system behaves as expected and is free from structural issues. With this foundation, we can now move on to deploying and running the microservice.</p>
@@ -2580,7 +2580,7 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <li><strong>Model Monitoring:</strong> continuously tracking model performance in production (ours runs by hand) to detect data drift, monitor accuracy, and ensure reliability over time.</li>
 <li><strong>Automated Retraining in CI/CD:</strong> incorporating automatic model retraining pipelines into the CI/CD process to seamlessly update models based on new data.</li>
 <li><strong>Model Versioning:</strong> managing multiple versions of models in a registry (ours is a folder) to track changes, enable rollbacks when necessary, and ensure reproducibility in machine learning workflows.</li>
-<li><strong>Feature Stores:</strong> centralizing feature engineering pipelines to create reusable, consistent features for training and inference. You can begin with <a href="https://jospablo777.github.io/time_series_feature_store/">this tutorial</a>.</li>
+<li><strong>Feature Stores:</strong> centralizing feature engineering pipelines to create reusable, consistent features for training and inference. You can begin with <a href="https://jospablo777.github.io/time_series_feature_store/tutorial.html">this tutorial</a>.</li>
 </ul>
 <p>These practices are at the heart of MLOps and represent the next steps toward creating robust, scalable, and maintainable machine learning systems. Stay tuned for more in-depth tutorials and practical projects that will dive into these topics!</p>
 </section>
