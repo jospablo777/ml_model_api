@@ -58,7 +58,7 @@ ml_model_api/
 │   └── target_api_test_data.csv    # CSV file for testing API outputs
 ├── docs/                      # Tutorial article (web page)
 ├── monitoring/
-│   ├── reality.py             # Downloads the trips and the weather after 2012
+│   ├── reality.py             # Downloads the trips and the weather since 2011
 │   ├── report.py              # Compares them with the predictions, and rings the alarm
 │   └── policies.py            # What we can do when it rings
 ├── notebooks/
