@@ -1793,16 +1793,16 @@ platform darwin -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0
 rootdir: ~/ml_model_api
 configfile: pyproject.toml
 plugins: platformdirs-4.16.0, cov-7.1.0, anyio-4.16.0
-collected 78 items
+collected 79 items
 
 tests/test_api.py ............................                                           [ 35%]
 tests/test_explanations.py ..................                                            [ 58%]
 tests/test_inference.py .......                                                          [ 67%]
-tests/test_monitoring.py .....                                                           [ 74%]
-tests/test_training.py .........                                                         [ 85%]
+tests/test_monitoring.py ......                                                          [ 74%]
+tests/test_training.py .........                                                         [ 86%]
 tests/test_unit.py ...........                                                           [100%]
 
-====================================== 78 passed in 2.90s ======================================</code></pre>
+====================================== 79 passed in 2.98s ======================================</code></pre>
 </div>
 <p>All six set of tests were successful.</p>
 <p>By running these tests, we gain confidence that the model pipeline is intact and ready for deployment. While further evaluation of the model’s predictions may require additional analysis by data scientists, our automated tests ensure that the system behaves as expected and is free from structural issues. With this foundation, we can now move on to deploying and running the microservice.</p>
@@ -2203,7 +2203,7 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <p>The endpoint <code>/v2/explain</code> receives one hour, with the same fields as <code>/v2/predict</code>. Its answer has a summary for a person who doesn’t work with models:</p>
 <div id="summary" class="cell" data-execution_count="20">
 <blockquote class="blockquote">
-<p>We expect 254 bikes on Monday, June 25, 2012 at 14:00, and between 174 and 348 in 9 of each 10 hours like this one. The model expects 283 in the average hour of June 2012. From there, the day (Monday, working day) takes away 61, and the hour (14:00) adds 21.</p>
+<p>We expect 254 bikes on Monday, June 25, 2012 at 14:00, and between 175 and 348 in 9 of each 10 hours like this one. The model expects 283 in the average hour of June 2012. From there, the day (Monday, working day) takes away 61, and the hour (14:00) adds 21.</p>
 </blockquote>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -2227,7 +2227,7 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"high"</span><span class="fu">:</span> <span class="fl">347.9</span><span class="fu">,</span></span>
 <span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"extrapolated"</span><span class="fu">:</span> <span class="kw">false</span></span>
 <span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"summary"</span><span class="fu">:</span> <span class="st">"We expect 254 bikes on Monday, June 25, 2012 at 14:00, and between 174 and 348 in 9 of each 10 hours like this one. The model expects 283 in the average hour of June 2012. From there, the day (Monday, working day) takes away 61, and the hour (14:00) adds 21."</span><span class="fu">,</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"summary"</span><span class="fu">:</span> <span class="st">"We expect 254 bikes on Monday, June 25, 2012 at 14:00, and between 175 and 348 in 9 of each 10 hours like this one. The model expects 283 in the average hour of June 2012. From there, the day (Monday, working day) takes away 61, and the hour (14:00) adds 21."</span><span class="fu">,</span></span>
 <span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"compared_with"</span><span class="fu">:</span> <span class="st">"the average hour of June 2012"</span><span class="fu">,</span></span>
 <span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"average_hour"</span><span class="fu">:</span> <span class="fl">282.8</span><span class="fu">,</span></span>
 <span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"contributions"</span><span class="fu">:</span> <span class="ot">[</span></span>
@@ -2566,9 +2566,9 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <section id="try-it-with-the-real-trips" class="level3">
 <h3 class="anchored" data-anchor-id="try-it-with-the-real-trips">Try it with the real trips</h3>
 <p>The repo has the code and our metrics. The trips aren’t there, because their <a href="https://capitalbikeshare.com/data-license-agreement">license</a> lets us analyze them and doesn’t let us publish them again as our own data set. These commands download them and repeat the test:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> monitoring.reality 2013  <span class="co"># 1.6 GB of trips, and the weather of the airport</span></span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> monitoring.report        <span class="co"># the two numbers of each month, and the alarm</span></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> monitoring.policies      <span class="co"># the three answers, with 167 trainings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> monitoring.reality   <span class="co"># 2 GB, with the trips and the weather of the airport</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> monitoring.report    <span class="co"># the two numbers of each month, and the alarm</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> monitoring.policies  <span class="co"># the three answers, with 167 trainings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="whats-left" class="level2">
