@@ -136,7 +136,7 @@ You can now send requests to the API, such as `POST` requests to `/predict` for 
 git clone https://github.com/jospablo777/ml_model_api.git
 cd ml_model_api
 ```
-#### Step 2: Setup environment
+#### Step 2: Set up the environment
 Install the dependencies in your virtual environment once you're in the project's folder.
 ```bash
 uv sync                   # Create a virtual environment called .venv with the required libraries
@@ -160,7 +160,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 
 ### Building and running locally in Docker
-If you want to continue with the process and build the docker image yourself, continue with these steps after exiting the app with `Ctrl+C`.
+If you want to continue with the process and build the Docker image yourself, continue with these steps after exiting the app with `Ctrl+C`.
 
 #### Step 5: Build the Docker Image
 
@@ -412,4 +412,4 @@ No need to cite, but it would mean a lot if you did! 😃 Feel free to use this 
 Let's keep in touch!
 
 - LinkedIn: [José Pablo Barrantes](https://www.linkedin.com/in/jose-barrantes/)
-- BlueSky: [doggofan77.bsky.social](https://bsky.app/profile/doggofan77.bsky.social)
+- Bluesky: [doggofan77.bsky.social](https://bsky.app/profile/doggofan77.bsky.social)
