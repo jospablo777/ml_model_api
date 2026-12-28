@@ -68,7 +68,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF"]
 
 [tool.ty.src]
 # The tests send wrong values on purpose, and a type checker would complain about them
-include = ["app", "training"]
+include = ["app", "monitoring", "training"]
 
 [tool.pytest]
 testpaths = ["tests"]

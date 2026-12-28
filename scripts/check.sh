@@ -9,4 +9,4 @@ uv sync --locked
 uv run ruff format --check .
 uv run ruff check .
 uv run ty check
-uv run pytest --cov=app --cov=training
+uv run pytest --cov=app --cov=monitoring --cov=training

@@ -184,5 +184,9 @@ docker-compose.override.yml
 ### CatBoost ###
 */catboost_info/*
 
+### Monitoring ###
+# The license of the trips doesn't let us publish them
+monitoring/downloads/
+
 ### Private notes of the project (never in Git) ###
 do_not_commit/
