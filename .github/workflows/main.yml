@@ -4,27 +4,37 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
+  pull_request:
+
+# The token of the workflow can only read our code. An action with a problem can't change the repo
+permissions:
+  contents: read
+
+# With two pushes in a row, the older image could finish at the end and stay as `latest`
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Our image exists for two types of processors, so the tests run in both
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
 
+    # The owner of an action can move its tag to another code. The hash of a commit never moves
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.12"
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-
-    - name: Run tests
-      run: pytest tests/ --cov=app
+    - name: Run the checks
+      run: scripts/check.sh
 
   build:
     needs: test # build job runs only if tests pass
@@ -32,22 +42,47 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+    # This machine is amd64, and QEMU emulates the arm64 processor
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
     - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v1
+      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-    - name: Login to Docker Hub
-      run: echo ${{ secrets.DOCKERHUB_ACCESS_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
-
-    - name: Build and push Docker image
+    - name: Build the image for each processor and test it
       run: |
-        docker buildx create --use
-        docker buildx build \
-          --file Dockerfile \
-          --tag jospablo777/ml-model-api:latest \
-          --push .
+        for processor in amd64 arm64; do
+          docker buildx build --platform linux/$processor --load --tag candidate:$processor .
+          scripts/smoke_test.sh candidate:$processor
+        done
 
-    env:
-      DOCKER_CLI_EXPERIMENTAL: enabled
-      DOCKER_BUILDKIT: 1
+    - name: Choose the tags
+      id: tags
+      uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+      with:
+        images: jospablo777/ml-model-api
+        flavor: latest=false
+        tags: |
+          type=raw,value=latest,enable={{is_default_branch}}
+          type=semver,pattern={{version}}
+          type=sha
+
+    # A pull request tests the image and stops here. Only main and the versions go to Docker Hub
+    - name: Login to Docker Hub
+      if: github.event_name == 'push'
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+
+    # Docker already has the layers of the two images that we tested, so it only uploads them
+    - name: Build and push Docker image
+      if: github.event_name == 'push'
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      with:
+        platforms: linux/amd64,linux/arm64
+        push: true
+        tags: ${{ steps.tags.outputs.tags }}
+        labels: ${{ steps.tags.outputs.labels }}
