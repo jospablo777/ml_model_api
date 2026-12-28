@@ -14,7 +14,7 @@ from monitoring.reality import HOURS_FILE
 from monitoring.report import RESULTS
 from training.recipes import POISSON
 
-# A model has to see each season twice, and older years describe another city
+# Two years have each season twice. In the older ones, the service was smaller
 MONTHS_TO_LEARN = 24
 
 

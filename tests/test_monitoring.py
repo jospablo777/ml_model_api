@@ -74,7 +74,8 @@ def test_the_alarm_needs_two_strange_months(hours, new_model):
 
 
 def test_the_alarm_sees_wrong_hours_with_a_right_total(hours, new_model):
-    # A city that wakes up at night. The total is the same, and the promise of the interval breaks
+    # Each hour has the rentals of 12 hours before. The totals are the same, and most of the hours
+    # are outside of the interval
     year = hours.filter(pl.col("starts_at").dt.year() == 2012)
     other_routine = year.with_columns(pl.col("rentals").shift(12, fill_value=0))
     months = compare(other_routine, new_model)

@@ -7,8 +7,8 @@ from app.services.ml_model import ModelDep
 router = APIRouter(tags=["Status"])
 
 
-# Docker calls this endpoint every 30 seconds. FastAPI loads the model before it opens the door,
-# so an answer means that the service is alive and that it can predict
+# Docker calls this endpoint every 30 seconds. FastAPI loads the model before the first request, so
+# an answer means that the service is alive and that it can predict
 @router.get("/health", summary="Is the service ready?")
 async def health(ml_model: ModelDep) -> Health:
     return Health(model_version=ml_model.version)

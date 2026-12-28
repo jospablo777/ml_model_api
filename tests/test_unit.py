@@ -83,7 +83,7 @@ def test_data_integrity():
     assert df[0, "windspeed"] == 0.10
 
 
-# The calendar has traps, and these are the ones that we know
+# The dates where a simple rule gives another season, or another type of day
 @pytest.mark.parametrize(
     ("day", "is_working_day", "is_holiday", "season"),
     [
