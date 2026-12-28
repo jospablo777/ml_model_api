@@ -3,7 +3,10 @@
 This project is a **machine learning microservice** that predicts bike rentals using a CatBoost regression model. The service is built with [**FastAPI**](https://fastapi.tiangolo.com/) and serves as an example of how to deploy an ML model as an API. Please inspect [this notebook](https://github.com/jospablo777/ml_model_api/blob/main/notebooks/eda_and_toy_model.ipynb) to learn more about the underlying problem we are trying to solve and the prototype of the ML model that makes the inferences in this API.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="communication/img/diagrams/model_life-dark.svg">
+  <source media="(min-width: 600px) and (prefers-color-scheme: light)" srcset="communication/img/diagrams/model_life-light.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="communication/img/diagrams/model_life-phone-light.svg">
+  <source media="(min-width: 600px) and (prefers-color-scheme: dark)" srcset="communication/img/diagrams/model_life-dark.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="communication/img/diagrams/model_life-phone-dark.svg">
   <img src="communication/img/diagrams/model_life-light.svg" alt="A circle with eight stations. The data passes its checks, the training follows a recipe, the exam compares the model with a table, and the version stores the model with its grades. The promotion decides if the version goes to production, where the API answers. The monitoring compares the predictions with the reality, and when the alarm rings we train again. From production there is a way back to the previous version.">
 </picture>
 
@@ -327,7 +330,10 @@ The answer has a summary for a person who doesn't work with models:
 It also has the bikes of each group of inputs, the prediction with other weather, the rentals of similar hours, and the limits of the explanation. The contributions describe the model, and they don't prove what causes the rentals.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/charts/explanation-dark.svg">
+  <source media="(min-width: 600px) and (prefers-color-scheme: light)" srcset="docs/img/charts/explanation-light.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/charts/explanation-phone-light.svg">
+  <source media="(min-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/charts/explanation-dark.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="docs/img/charts/explanation-phone-dark.svg">
   <img src="docs/img/charts/explanation-light.svg" alt="The way from the average hour to the prediction. The average hour of June 2012 has 283 bikes. From there, the day takes away 61, the hour adds 21, the weather adds 17 and the temperature takes away 6. The prediction is 254, and there were 251 real rentals.">
 </picture>
 
@@ -357,7 +363,10 @@ This `promote` says no, because the same recipe makes the same mistakes, and a n
 Capital Bikeshare publishes [all its trips](https://capitalbikeshare.com/system-data), so we know what happened to a model that stopped studying in 2012:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/charts/months-dark.svg">
+  <source media="(min-width: 600px) and (prefers-color-scheme: light)" srcset="docs/img/charts/months-light.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: light)" srcset="docs/img/charts/months-phone-light.svg">
+  <source media="(min-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/charts/months-dark.svg">
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="docs/img/charts/months-phone-dark.svg">
   <img src="docs/img/charts/months-light.svg" alt="Mean rentals per hour of each month from January 2011 to November 2026, and what the model of 2012 expects from 2013. The prediction repeats 2012 every year, and the reality grows up to 975 rentals per hour in October 2024, with a fall in 2020. The alarm rings in February 2013.">
 </picture>
 
