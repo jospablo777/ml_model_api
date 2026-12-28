@@ -183,3 +183,6 @@ docker-compose.override.yml
 
 ### CatBoost ###
 */catboost_info/*
+
+### Private notes of the project (never in Git) ###
+do_not_commit/
