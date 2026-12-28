@@ -3,7 +3,8 @@
 -- In the article we write ![Caption](img/diagrams/restaurant.svg), and this filter puts
 -- restaurant-light.svg and restaurant-dark.svg in its place. Quarto hides the one that doesn't match
 -- the mode of the page. It does the same with the charts and with the captures of the screen. The
--- charts have two more versions for phones, and common.scss chooses by the width of the page.
+-- diagrams and the charts have two more versions for phones, and common.scss chooses by the width of
+-- the page.
 --
 -- The screen readers need a text that describes the image. In a diagram and in a chart it is the
 -- description that our Python code wrote inside of the file. In a capture it is the fig-alt that we

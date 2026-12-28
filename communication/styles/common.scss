@@ -19,33 +19,13 @@ h3 { margin-top: 2.4rem; }
 h4, h5 { margin-top: 1.9rem; }
 #title-block-header .title { font-size: 2.3rem; letter-spacing: -0.02em; }
 
-/* Images. The charts have a version for phones. A diagram keeps a width in which you can read it, so
-   on a phone you scroll it sideways. */
+/* Images. The diagrams and the charts have a version for computers and another one for phones */
 img[loading] { max-width: 100%; height: auto; }
 .quarto-figure img, p > img { border-radius: 8px; }
 img.drawing { border-radius: 0; width: 100%; height: auto; }
 img.screen { border: 1px solid $border-color; }
-.quarto-figure:has(img.drawing) figure > :is(p, div) { overflow-x: auto; }
 .on-phone { display: none; }
 figcaption, .figure-caption { font-size: 0.9rem; color: $soft-color; }
-@media (max-width: 767px) {
-  #title-block-header .title { font-size: 1.9rem; padding-right: 2.4rem; } /* The button of the dark mode is there */
-  .on-phone { display: block; }
-  .on-computer { display: none; }
-  img.drawing { width: 680px; max-width: none; }
-  .on-phone img.drawing { width: 100%; }
-  main table.table { display: block; overflow-x: auto; }
-
-  /* Phones hide the scroll bar, so the right edge of what continues fades until you reach its end.
-     If there is nothing to scroll, the animation doesn't run and --fade stays in zero. */
-  @supports (animation-timeline: scroll()) {
-    main table.table, .quarto-figure:has(img.drawing) figure > :is(p, div) {
-      mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
-      animation: reach-the-end linear both;
-      animation-timeline: scroll(self inline);
-    }
-  }
-}
 @property --fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes reach-the-end {
   from { --fade: 3.5rem; }
@@ -79,11 +59,12 @@ figcaption, .figure-caption { font-size: 0.9rem; color: $soft-color; }
 .quarto-other-links a { color: $body-color; }
 
 /* Code: the longest lines of our files have 100 characters */
-div.sourceCode { border-radius: 8px; }
+main div.sourceCode { border-radius: 8px; padding: 0.55rem 0; }
+main div.sourceCode > pre.sourceCode { padding-block: 0; padding-left: 0.9rem; }
 pre, pre.sourceCode { color: $body-color; font-size: 0.76rem; line-height: 1.6; }
 pre:not(.sourceCode) { background-color: $code-block-bg; border-radius: 8px; padding: 0.6rem 0.9rem; }
 pre:not(.sourceCode) code { color: inherit; }
-main p > code, main li > code, main td > code, main dd > code { border-radius: 4px; }
+main :not(pre) > code { border-radius: 4px; }
 
 /* The line "Filename: ..." is the title of the code that follows. page.lua gives it this class */
 .file-name {
@@ -91,8 +72,10 @@ main p > code, main li > code, main td > code, main dd > code { border-radius: 4
   font-size: 0.88rem; line-height: 1.5; color: $soft-color;
   p { margin: 0; }
   a, a code { color: $link-color; }
-  code { padding: 0; background: none; font-size: 0.86rem; }
-  + div.sourceCode, + div.code-with-copy, + .cell div.sourceCode { margin-top: 0; border-radius: 0 0 8px 8px; }
+  p code:not(.sourceCode) { padding: 0; background: none; font-size: 0.86rem; }
+  + div.sourceCode, + .code-copy-outer-scaffold div.sourceCode {
+    margin-top: 0; border-radius: 0 0 8px 8px;
+  }
 }
 
 /* The numbers that connect a line of code with its explanation */
@@ -103,9 +86,14 @@ dl.code-annotation-container-grid { font-size: 0.95rem; margin-bottom: 1.4rem; }
 main table.table { margin-bottom: 1.6rem; font-size: 0.95rem; }
 main table.table :is(td, th) { font-variant-numeric: tabular-nums; }
 .panel-tabset { margin: 1.2rem 0 1.6rem; }
-.panel-tabset > .nav-tabs { border-bottom: 0; }
-.panel-tabset > .nav-tabs .nav-link { font-size: 0.92rem; font-weight: 600; padding: 0.35rem 1rem; }
-.panel-tabset > .tab-content { border-radius: 0 8px 8px 8px; padding: 0.9rem 1rem 0.2rem; }
+.panel-tabset > .nav-tabs .nav-link {
+  font-size: 0.92rem; font-weight: 600; padding: 0.35rem 1rem;
+  &.active { color: $body-color; } /* In dark mode it would be black on black */
+}
+.panel-tabset > .tab-content {
+  border-radius: 0 0 8px 8px; padding: 0.9rem 1rem 0.2rem;
+  .file-name { margin-top: 0.2rem; }
+}
 
 /* Callouts with less ink */
 div.callout { border-radius: 8px; margin: 1.6rem 0; }
@@ -113,3 +101,22 @@ div.callout.callout-style-default > .callout-header { font-weight: 650; }
 
 /* The images open in a large size when you click on them. Each one is alone, so it doesn't need arrows */
 .glightbox-container .gnext.disabled, .glightbox-container .gprev.disabled { display: none; }
+
+/* Phones */
+@media (max-width: 767px) {
+  #title-block-header .title { font-size: 1.9rem; padding-right: 2.4rem; } /* The button of the dark mode is there */
+  .on-phone { display: block; }
+  .on-computer { display: none; }
+  main table.table { display: block; overflow-x: auto; border-bottom-width: 0; }
+  .panel-tabset > .nav-tabs .nav-link { padding-inline: 0.65rem; }
+
+  /* Phones hide the scroll bar, so the right edge of what continues fades until you reach its end.
+     If there is nothing to scroll, the animation doesn't run and --fade stays in zero. */
+  @supports (animation-timeline: scroll()) {
+    main table.table {
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+      animation: reach-the-end linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+}

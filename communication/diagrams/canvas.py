@@ -12,9 +12,11 @@ that includes the README on GitHub.
 
 import html
 import re
+from collections.abc import Callable
 from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
+from typing import NamedTuple
 
 import uharfbuzz
 from colors import COLORS
@@ -28,6 +30,26 @@ FONTS = {
     "japanese": HERE / "fonts" / "NotoSansJP-order.ttf",
 }
 UNITS = 1000  # The three fonts draw their letters on a square of 1000 units
+DIAGRAMS = []
+
+
+class Diagram(NamedTuple):
+    name: str
+    width: int
+    height: int
+    title: str
+    description: str
+    draw: Callable
+
+
+def diagram(name, width, height, title, description):
+    """Adds a function to the list of diagrams that we draw."""
+
+    def register(function):
+        DIAGRAMS.append(Diagram(name, width, height, title, description, function))
+        return function
+
+    return register
 
 
 @cache
@@ -163,12 +185,13 @@ class Canvas:
         for number, line in enumerate(lines):
             self.text(x, first + number * size * space, line, size=size, **options)
 
-    def bubble(self, x, y, text, tail, size=17, weight=600, family="sans", fill="page"):
+    def bubble(self, x, y, lines, tail, size=17, weight=600, family="sans", fill="page"):
         """
         Writes what somebody says. x and y are the center of the bubble, and its tail ends in the
         point that we give.
         """
-        width, height = width_of(text, size, weight, family) + 40, size + 27
+        width = max(width_of(line, size, weight, family) for line in lines) + 40
+        height = size * (1 + 1.35 * (len(lines) - 1)) + 27
         left, top, bottom = x - width / 2, y - height / 2, y + height / 2
         end_x, end_y = tail
         base = min(max(end_x, left + 34), left + width - 34)
@@ -180,7 +203,7 @@ class Canvas:
             "ink",
             2.2,
         )
-        self.text(x, y + size * 0.35, text, size, weight, family=family)
+        self.lines(x, y, lines, size, weight=weight, family=family)
 
     def icon(self, name, x, y, size=40, color="ink", line=1.6):
         """Draws an icon of Tabler with its center in x, y."""
@@ -216,7 +239,7 @@ class Canvas:
 
     def curve(self, start, bend, end, color="arrow", line=3, dash=None, head=True):
         """
-        Draws a curved arrow. The line leaves start in the direction of bend, and it arrives to end
+        Draws a curved arrow. The line leaves start in the direction of bend, and it comes to end
         from there too.
         """
         (x0, y0), (x1, y1), (x, y) = start, bend, end
