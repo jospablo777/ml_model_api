@@ -1,6 +1,6 @@
 """The inputs of our models.
 
-The training and the API share these functions. With a copy in each side, a change in one of
+The training and the API share these functions. With a copy on each side, a change in one of
 them would give the model numbers that it has never seen, and no error would tell us.
 """
 

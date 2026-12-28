@@ -1274,6 +1274,7 @@ article = [
     { name = "nbclient" },
     { name = "nbformat" },
     { name = "pyyaml" },
+    { name = "scikit-learn" },
 ]
 dev = [
     { name = "fastapi", extra = ["standard"] },
@@ -1312,6 +1313,7 @@ article = [
     { name = "nbclient", specifier = ">=0.11.0" },
     { name = "nbformat", specifier = ">=5.11.1" },
     { name = "pyyaml", specifier = ">=6.0.5" },
+    { name = "scikit-learn", specifier = ">=1.10.0" },
 ]
 dev = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.169.1" },

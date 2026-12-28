@@ -257,12 +257,10 @@ def splits(axes: np.ndarray, look: Look, hours: pl.DataFrame, studied: pl.Series
         panel.set_ylim(0, table["rentals"].max())
         panel.set_yticks([])
         panel.tick_params(length=0)
-    # Each number begins or ends at the side of its bar. In the middle, the numbers of 17:00 and
-    # 18:00 would touch each other on a phone
-    for hour, side in ((17, "right"), (18, "left"), (20, "left")):
+    # The numbers grow away from the bar in the middle, or they would touch each other on a phone
+    for hour, side, edge in ((7, "right", 0.39), (8, "center", 0), (9, "left", -0.39)):
         bikes = day["rentals"][hour]
-        edge = hour + (0.39 if side == "right" else -0.39)
-        label(axes[0], edge, bikes, str(bikes), look["ink"], dy=10, ha=side)
+        label(axes[0], hour + edge, bikes, str(bikes), look["ink"], dy=10, ha=side)
 
     step = 6 if look.phone else 3
     names = (
@@ -281,8 +279,8 @@ def splits(axes: np.ndarray, look: Look, hours: pl.DataFrame, studied: pl.Series
     return (
         "Two groups of 24 bars. The first one has the hours of June 25, 2012, with a split at "
         f"random. The exam asks for {', '.join(asked[:-1])} and {asked[-1]}, and the model studied "
-        f"the hours next to them. At 17:00 there were {day['rentals'][17]} bikes, at 18:00 "
-        f"{day['rentals'][18]}, and at 20:00 {day['rentals'][20]}. The second group has the months "
+        f"the other hours of the same day. At 7:00 there were {day['rentals'][7]} bikes, at 8:00 "
+        f"{day['rentals'][8]}, and at 9:00 {day['rentals'][9]}. The second group has the months "
         "of 2011 and 2012, with a split in order of time. The model studies until July 2012, and "
         "the exam asks for August to December."
     )
@@ -292,7 +290,9 @@ def splits(axes: np.ndarray, look: Look, hours: pl.DataFrame, studied: pl.Series
 def exam(axes: Axes, look: Look, grades: list[tuple[str, str, float, str]]) -> str:
     """Each row has the name of a model, its exam, its error and its color."""
     for place, (name, what, error, color) in enumerate(reversed(grades)):
-        axes.barh(place, error, 0.34, color=look[color])
+        # The grade of the easy exam doesn't count, so its bar is empty
+        inside = look["page"] if what == "hours at random" else look[color]
+        axes.barh(place, error, 0.34, color=inside, edgecolor=look[color], linewidth=2)
         label(axes, error, place, f"{error:.0f} bikes", look["ink"], dx=10)
         row(axes, look, place, name, what)
     only_bars(axes, len(grades), max(error for _, _, error, _ in grades))

@@ -65,7 +65,7 @@ def grade(predicted: pl.DataFrame) -> Grades:
 
 
 def find_interval(folds: pl.DataFrame, examined: pl.DataFrame) -> Interval:
-    """The errors that leave out 5% of the hours in each side.
+    """The errors that leave out 5% of the hours on each side.
 
     A busy hour has bigger errors than a quiet one. The square root of the rentals has errors
     of a similar size in all of them, so two numbers are enough.
