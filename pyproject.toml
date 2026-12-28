@@ -20,6 +20,15 @@ dependencies = [
 ]
 
 [dependency-groups]
+# uv sync --group article
+article = [
+    "fonttools>=4.69.1",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
+    "pyyaml>=6.0.5",
+]
 # uv sync installs this group by default
 dev = [
     "fastapi[standard]>=0.169.1", # The fastapi dev command

@@ -1,6 +1,18 @@
 project:
   type: website
   output-dir: ../docs
-  
+  render:
+    - bikesharing_api.qmd
+  resources:
+    - /index.html # It sends the visitors of the main page to the article
+  post-render: styles/remove_icon_font.lua
+
 website:
   title: "Bike Rentals Prediction API"
+  site-url: https://jospablo777.github.io/ml_model_api
+  favicon: img/favicon.png
+  open-graph:
+    description: "Put a machine learning model in production with FastAPI, Docker and GitHub Actions, and see how it explains its predictions and how it ages."
+    image: img/pondering_orb_meme.png
+  back-to-top-navigation: true
+  search: false
