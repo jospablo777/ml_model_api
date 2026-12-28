@@ -1852,11 +1852,15 @@ No citation is required, but if you found this project helpful, I'd greatly appr
 - Lundberg, S. M., & Lee, S.-I. (2017). *A unified approach to interpreting model predictions*. Advances in Neural Information Processing Systems, 30. <https://arxiv.org/abs/1705.07874>
 - Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N., & Lee, S.-I. (2020). *Nature Machine Intelligence*, 2, 56-67. <https://doi.org/10.1038/s42256-019-0138-9>
 - Menne, M., Noone, S., Casey, N., Dunn, R., McNeill, S., Kantor, D., Thorne, P. W., Orcutt, K., Cunningham, S., & Risavi, N. (2024). *Global Historical Climatology Network-hourly (GHCNh), Version 1* [Dataset]. NOAA National Centers for Environmental Information. <https://doi.org/10.25921/jp3d-3v19>
+- Mifune, T. (2013, January 26). [はてなマーク・クエスチョンマーク]{lang="ja"} [Question mark] [Illustration]. Irasutoya. <https://www.irasutoya.com/2012/12/blog-post_516.html>
+- Mifune, T. (2015, August 7). [メニューを選んでいる人たちのイラスト]{lang="ja"} [People who choose from the menu] [Illustration]. Irasutoya. <https://www.irasutoya.com/2015/08/blog-post_89.html>
+- Mifune, T. (2015, September 3). [店員を呼ぶ人のイラスト]{lang="ja"} [A person who calls the waiter] [Illustration]. Irasutoya. <https://www.irasutoya.com/2015/09/blog-post_73.html>
+- Mifune, T. (2018, April 28). [いろいろなシェフのイラスト（男性）]{lang="ja"} [Several chefs, men] [Illustration]. Irasutoya. <https://www.irasutoya.com/2018/04/blog-post_896.html>
 - Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., & Gebru, T. (2019). *Model cards for model reporting*. Conference on Fairness, Accountability, and Transparency. <https://doi.org/10.1145/3287560.3287596>
 - Molnar, C. *Interpretable machine learning*. <https://christophm.github.io/interpretable-ml-book/>
 - Shapley, L. S. (1953). *A value for n-person games*. In Contributions to the Theory of Games, Volume II (pp. 307-318). Princeton University Press. <https://doi.org/10.1515/9781400881970-018>
 
-The logos of the diagrams are from [Simple Icons](https://simpleicons.org/), and the other icons are from [Tabler](https://tabler.io/icons). This project has no relation with Capital Bikeshare. We only like their data.
+The people of the restaurant are drawings of [Irasutoya](https://www.irasutoya.com/) ([いらすとや]{lang="ja"}), by Takashi Mifune. The logos of the diagrams are from [Simple Icons](https://simpleicons.org/), and the other icons are from [Tabler](https://tabler.io/icons). This project has no relation with Capital Bikeshare. We only like their data.
 
 
 ## Acknowledgements
@@ -1869,4 +1873,4 @@ This work was possible thanks to Little Mai, my home office manager. She is alwa
 
 ## Reuse {.appendix}
 
-You can copy and adapt the text, the diagrams and the charts of this article if you say who made them ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){rel="license"}). The code has the [MIT license](https://github.com/jospablo777/ml_model_api/blob/main/LICENSE). The wizard, the comic, the photo of the station and the logos belong to their authors.
+You can copy and adapt the text, the diagrams and the charts of this article if you say who made them ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/){rel="license"}). The code has the [MIT license](https://github.com/jospablo777/ml_model_api/blob/main/LICENSE). The wizard, the comic, the photo of the station, the people of the restaurant and the logos belong to their authors.
