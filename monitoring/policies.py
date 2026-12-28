@@ -29,7 +29,7 @@ def answer(month: pl.DataFrame, known: pl.DataFrame) -> pl.DataFrame:
 
 
 def test_policies(hours: pl.DataFrame) -> pl.DataFrame:
-    """The error of each policy, as a share of the rentals of the month."""
+    """The error of each policy, as a share of the rentals of the month, and the average hours."""
     ml_model = load_version(read_production().version)
     features = hour_features(hours).with_columns(
         month_starts=pl.col("starts_at").dt.truncate("1mo").dt.date()
@@ -50,7 +50,11 @@ def test_policies(hours: pl.DataFrame) -> pl.DataFrame:
     return (
         pl.concat(answers)
         .group_by(month="month_starts")
-        .agg((policies - pl.col("rentals")).abs().sum() / pl.col("rentals").sum())
+        .agg(
+            (policies - pl.col("rentals")).abs().sum() / pl.col("rentals").sum(),
+            pl.col("rentals").mean(),
+            policies.mean().name.suffix("_prediction"),
+        )
         .sort("month")
     )
 
@@ -58,5 +62,7 @@ def test_policies(hours: pl.DataFrame) -> pl.DataFrame:
 if __name__ == "__main__":
     errors = test_policies(pl.read_parquet(HOURS_FILE))
     errors.write_csv(RESULTS / "policies.csv", float_precision=4)
-    years = errors.group_by(year=pl.col("month").dt.year()).agg(pl.exclude("month").mean())
+    years = errors.group_by(year=pl.col("month").dt.year()).agg(
+        pl.col("frozen", "scaled", "retrained").mean()
+    )
     print(years.sort("year"))
