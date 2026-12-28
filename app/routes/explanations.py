@@ -14,9 +14,10 @@ def take_a_turn() -> Iterator[None]:
     yield
 
 
-# Only two explanations at a time, the rest wait outside of the threads. Without this limit,
-# 100 clients took all the threads, and /predict went from 2 to 500 milliseconds
-Turn = Depends(take_a_turn, scope="function", max_concurrency=2)
+# Only four explanations at a time, the rest wait outside of the threads. Without this limit, 100
+# clients took all the threads, and /predict went from 1 to 350 milliseconds
+# (benchmarks/explanations.py)
+Turn = Depends(take_a_turn, scope="function", max_concurrency=4)
 
 
 # One hour in each request, because a person reads one explanation at a time
