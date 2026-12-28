@@ -1,0 +1,27 @@
+name: Tag the image of 2024
+
+on:
+  push:
+    branches:
+      - renew-the-tutorial
+
+permissions: {}
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Login to Docker Hub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+
+      # The digest names the exact image, even if somebody moves the tag latest
+      - name: Give the image its own tag
+        run: |
+          docker buildx imagetools create \
+            --tag jospablo777/ml-model-api:version-2024 \
+            jospablo777/ml-model-api@sha256:336bec873dc6a6347d2751deba026917d0c880ac3d6f05478300084cebbebc29
+          docker buildx imagetools inspect jospablo777/ml-model-api:version-2024
