@@ -4,50 +4,94 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
+  pull_request:
+
+# The token of the workflow can only read our code. An action with a problem can't change the repo
+permissions:
+  contents: read
+
+# With two pushes in a row, the older image could finish at the end and stay as `latest`
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: jospablo777/ml-model-api
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # The packages have different files for each processor, so we test in the two of them
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
 
+    # The owner of an action can move its tag to other code. The hash of a commit never moves
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.12"
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-
-    - name: Run tests
-      run: pytest tests/ --cov=app
+    - name: Run the checks
+      run: scripts/check.sh
 
   build:
     needs: test # build job runs only if tests pass
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+        - runner: ubuntu-latest
+          processor: amd64
+        - runner: ubuntu-24.04-arm
+          processor: arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      TAG: ${{ github.sha }}-${{ matrix.processor }}
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@v1
+    - name: Build Docker image
+      run: docker build --label org.opencontainers.image.revision=$GITHUB_SHA --tag $IMAGE:$TAG .
 
+    - name: Start the image and ask it for a prediction
+      run: scripts/smoke_test.sh $IMAGE:$TAG
+
+    # A pull request finishes here. Only main and the versions go to Docker Hub
     - name: Login to Docker Hub
-      run: echo ${{ secrets.DOCKERHUB_ACCESS_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
+      if: github.event_name == 'push'
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
 
-    - name: Build and push Docker image
+    - name: Push Docker image
+      if: github.event_name == 'push'
+      run: docker push $IMAGE:$TAG
+
+  publish:
+    needs: build # `latest` changes when the images of the two processors work
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Login to Docker Hub
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+
+    # With one name for the two images, Docker downloads the one of the computer that asks
+    - name: Join the two images
       run: |
-        docker buildx create --use
-        docker buildx build \
-          --file Dockerfile \
-          --tag jospablo777/ml-model-api:latest \
-          --push .
-
-    env:
-      DOCKER_CLI_EXPERIMENTAL: enabled
-      DOCKER_BUILDKIT: 1
+        case $GITHUB_REF_NAME in
+          main) name=latest ;;
+          v*) name=${GITHUB_REF_NAME#v} ;; # the Git tag v1.0.0 is the image 1.0.0
+        esac
+        docker buildx imagetools create --tag $IMAGE:$name \
+          $IMAGE:$GITHUB_SHA-amd64 $IMAGE:$GITHUB_SHA-arm64

@@ -1,53 +1,34 @@
 from fastapi import FastAPI
-from typing import List
-from app.services.ml_model import load_model
-from app.services.requests_to_polars import req_to_polars
-from app.models.bike_sharing import BikeSharingRequest # Pydantic data model (data validation)
-from fastapi import HTTPException
+
+from app.errors import Problem, add_error_handlers
+from app.limits import BodyLimit
+from app.logs import RequestLog, configure_logs
+from app.routes import explanations, predictions, status
+from app.services.ml_model import ModelDep
+
+configure_logs()
 
 # Instantiate a FastAPI class, the core of the application
-app = FastAPI()
-
-# Read predictive model
-ml_model = load_model('predictive_models/catboost_model_19Dec2024.cbm')
+app = FastAPI(
+    title="Bike rentals ML predictor",
+    version="1.0.0",
+    # Read predictive model
+    dependencies=[ModelDep],
+    responses={"4XX": {"model": Problem, "description": "The request has a problem"}},
+)
+# 1,000 hours have between 190 and 290 KB, it depends on the spaces of the JSON
+app.add_middleware(BodyLimit, max_bytes=512 * 1024)
+app.add_middleware(RequestLog)
+add_error_handlers(app)
 
 
 # Defines a GET endpoin at the root path "/"
-@app.get("/")
-async def index() -> dict:
-    return {"message": "Bike rentals ML predictor (regressor)"} # Returns a simple JSON response with a message
+@app.get("/", tags=["Status"])
+async def index() -> dict[str, str]:
+    # Returns a simple JSON response with a message
+    return {"message": "Bike rentals ML predictor (regressor)"}
 
-# Defines a POST endpoint for predictions
-@app.post('/predict', 
-          summary = "Predict bike rentals", 
-          description = "Takes input data and returns amount rental predictions (regression).")
-async def predict_rentals(requests: List[BikeSharingRequest]) -> dict:
-    """
-    Predict bike rentals based on input features.
 
-    Args:
-        requests (List[BikeSharingRequests]): A list of input data objects.
-
-    Returns:
-        dict: A dictionary containing the predictions as a list.
-    """
-
-    # Handles the case when an empty list is posted
-    if not requests:
-        raise HTTPException(
-            status_code = 422,
-            detail = "The request is empty"
-        )
-    
-    # Convert each pydantic model to a dict and load into a Polars DataFrame
-    df = req_to_polars(requests)
-
-    # Instances to predict
-    features = df.to_numpy()
-
-    # Make predictions
-    predictions = ml_model.predict(features)
-
-    return {
-        'predictions': predictions.tolist()
-    }
+app.include_router(predictions.router)
+app.include_router(explanations.router)
+app.include_router(status.router)

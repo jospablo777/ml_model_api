@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "recipe": "prototype",
+  "trained_on": "2024-12-19",
+  "commit": "b3cf34d",
+  "model_file": "../catboost_model_19Dec2024.cbm",
+  "first_hour": "2011-01-01T00:00:00",
+  "last_hour": "2012-12-31T23:00:00",
+  "rows": 13729,
+  "removed_rows": 0,
+  "data_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "features": [
+    "season",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "weathersit",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed"
+  ],
+  "parameters": {
+    "loss_function": "RMSE",
+    "iterations": 1000,
+    "learning_rate": 0.1,
+    "depth": 6
+  },
+  "packages": {
+    "python": "3.12",
+    "catboost": "1.2.7",
+    "scikit-learn": "1.6.0"
+  },
+  "folds": {
+    "rmse": 124.5,
+    "mae": 92.7,
+    "bias": -89.3,
+    "negatives": 279
+  },
+  "exam": {
+    "rmse": 128.1,
+    "mae": 92.5,
+    "bias": -86.5,
+    "negatives": 124
+  },
+  "exam_of_the_table": {
+    "rmse": 112.8,
+    "mae": 75.6,
+    "bias": -26.5,
+    "negatives": 0
+  },
+  "interval": {
+    "low": -1.14,
+    "high": 6.43,
+    "coverage": 0.855
+  }
+}

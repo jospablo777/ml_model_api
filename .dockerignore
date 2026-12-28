@@ -1,0 +1,7 @@
+# Nothing enters the image by accident, only what this list names
+*
+!app
+!predictive_models
+!pyproject.toml
+!uv.lock
+**/__pycache__

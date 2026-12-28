@@ -1,0 +1,102 @@
+{
+  "text-color": "#17262B",
+  "background-color": null,
+  "line-number-color": "#546870",
+  "line-number-background-color": null,
+  "text-styles": {
+    "Keyword": {
+      "text-color": "#0B6E7B",
+      "bold": true
+    },
+    "ControlFlow": {
+      "text-color": "#0B6E7B",
+      "bold": true
+    },
+    "BuiltIn": {
+      "text-color": "#0B6E7B",
+      "bold": true
+    },
+    "Import": {
+      "text-color": "#0B6E7B",
+      "bold": false
+    },
+    "Function": {
+      "text-color": "#4A4F8C"
+    },
+    "Extension": {
+      "text-color": "#4A4F8C"
+    },
+    "Attribute": {
+      "text-color": "#4A4F8C"
+    },
+    "Preprocessor": {
+      "text-color": "#4A4F8C"
+    },
+    "String": {
+      "text-color": "#8A5A00"
+    },
+    "SpecialString": {
+      "text-color": "#8A5A00"
+    },
+    "VerbatimString": {
+      "text-color": "#8A5A00"
+    },
+    "Char": {
+      "text-color": "#8A5A00"
+    },
+    "DecVal": {
+      "text-color": "#B3261E"
+    },
+    "Float": {
+      "text-color": "#B3261E"
+    },
+    "BaseN": {
+      "text-color": "#B3261E"
+    },
+    "Constant": {
+      "text-color": "#B3261E"
+    },
+    "SpecialChar": {
+      "text-color": "#B3261E"
+    },
+    "Alert": {
+      "text-color": "#B3261E"
+    },
+    "Error": {
+      "text-color": "#B3261E"
+    },
+    "Comment": {
+      "text-color": "#546870"
+    },
+    "CommentVar": {
+      "text-color": "#546870"
+    },
+    "Documentation": {
+      "text-color": "#546870"
+    },
+    "Annotation": {
+      "text-color": "#546870"
+    },
+    "Information": {
+      "text-color": "#546870"
+    },
+    "Warning": {
+      "text-color": "#546870"
+    },
+    "Operator": {
+      "text-color": "#546870"
+    },
+    "Normal": {
+      "text-color": "#17262B"
+    },
+    "Variable": {
+      "text-color": "#17262B"
+    },
+    "Other": {
+      "text-color": "#17262B"
+    },
+    "DataType": {
+      "text-color": "#17262B"
+    }
+  }
+}

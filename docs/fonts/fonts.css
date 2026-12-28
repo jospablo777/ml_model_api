@@ -1,0 +1,22 @@
+/* The fonts of the page: Source Sans 3 for the text, and Work Sans for the titles and the tools.
+   Without these files, the theme of Quarto downloads its font from Google in each visit. Each one
+   has all its weights, and only the letters of the western languages. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("SourceSans3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("SourceSans3-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("WorkSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
