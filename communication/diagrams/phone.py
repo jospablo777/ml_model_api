@@ -7,7 +7,7 @@ to a side to read it.
 
 from canvas import DIAGRAMS, diagram, width_of
 from parts import JAPANESE_ORDER, code, question, step, ticket
-from restaurant import chef, client, enchiladas, rider, waiter
+from restaurant import chef, client, enchiladas, other_client, question_marks, waiter
 
 WIDTH = 400
 
@@ -18,11 +18,11 @@ def phone(name, height):
     return diagram(f"{name}-phone", WIDTH, height, wide.title, wide.description)
 
 
-def restaurant_column(c, confused=False):
+def restaurant_column(c):
     """The kitchen, the waiter and the client, one below the other, with their names."""
     people = [
         (66, chef, ["The kitchen"], "the service"),
-        (262, lambda c: waiter(c, confused), ["The waiter/", "waitress"], "the API"),
+        (262, waiter, ["The waiter/", "waitress"], "the API"),
         (458, client, ["You"], "the client"),
     ]
     for y, draw, name, job in people:
@@ -50,7 +50,9 @@ def restaurant(c):
 
 @phone("restaurant_japanese", 526)
 def restaurant_japanese(c):
-    restaurant_column(c, confused=True)
+    restaurant_column(c)
+    with c.group(80, 238, 0.8):
+        question_marks(c)
     half = len(JAPANESE_ORDER) // 2
     order = [JAPANESE_ORDER[:half], JAPANESE_ORDER[half:]]
     c.arrow((180, 392), (180, 332), color="ink", line=3.5)
@@ -128,9 +130,9 @@ def event_loop(c):
             draw(c)
         c.text(106, y + 49, name, 15, 600, align="start")
 
-    def arrival(time, y):
-        with c.group(at(time), y, 0.29):
-            rider(c)
+    def arrival(number, y):
+        with c.group(at(arrivals[number]), y, 0.17):
+            other_client(c, number)
 
     arrivals = (0.12, 0.34, 0.56)
 
@@ -146,8 +148,8 @@ def event_loop(c):
         y = 144 - number * 33
         served = 0.84 + number * 0.066
         bar(196, served - 0.026, served + 0.026, "amber strong")
-        arrival(time, y)
-        c.arrow((at(time) + 22, y), (at(served), y), (at(served), 172), color="red", dash="1 7")
+        arrival(number, y)
+        c.arrow((at(time) + 25, y), (at(served), y), (at(served), 172), color="red", dash="1 7")
 
     c.text(16, 396, "def", 17, 600, "teal text", "start", "code")
     c.lines(58, 402, ["The waiter gives the order to a cook,", "and comes back"], 14.5, 1.35,
@@ -160,9 +162,9 @@ def event_loop(c):
     bar(538, 0.9, 0.96, "amber strong")
     c.arrow((at(0.03), 562), (at(0.03), 636), (at(0.075), 636), color="ink", corner=10)
     c.arrow((at(0.885), 636), (at(0.93), 636), (at(0.93), 566), color="ink", corner=10)
-    for time in arrivals:
-        arrival(time, 474)
-        c.arrow((at(time), 492), (at(time), 512), color="teal")
+    for number, time in enumerate(arrivals):
+        arrival(number, 474)
+        c.arrow((at(time), 497), (at(time), 512), color="teal")
         bar(538, time - 0.026, time + 0.026, "amber strong")
 
 

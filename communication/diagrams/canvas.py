@@ -12,6 +12,7 @@ that includes the README on GitHub.
 
 import html
 import re
+from base64 import b64encode
 from collections.abc import Callable
 from contextlib import contextmanager
 from functools import cache
@@ -98,6 +99,13 @@ def artwork(folder, name):
     return re.sub(r"\s+", " ", inside).strip()
 
 
+@cache
+def embedded(name):
+    """Returns an image of irasutoya/ as text, which is the way to store it inside of an SVG."""
+    data = (HERE / "irasutoya" / f"{name}.webp").read_bytes()
+    return f"data:image/webp;base64,{b64encode(data).decode()}"
+
+
 class Canvas:
     def __init__(self, width, height, title, description, dark=False):
         self.width, self.height = width, height
@@ -105,6 +113,7 @@ class Canvas:
         self.dark = dark
         self.shapes = []
         self.letters = {}
+        self.pictures = set()
 
     def color(self, name):
         if name is None:
@@ -220,6 +229,14 @@ class Canvas:
             f'fill="{self.color(color)}">{artwork("logos", name)}</g>'
         )
 
+    def picture(self, name, x, y, size):
+        """Draws an image of irasutoya/ with its center in x, y. size is its longest side."""
+        self.pictures.add(name)
+        self.add(
+            f'<use href="#{name}" transform="translate({x - size / 2:g} {y - size / 2:g}) '
+            f'scale({size / 100:g})"/>'
+        )
+
     def arrow(self, *points, color="arrow", line=3, head=True, dash=None, corner=12):
         """Draws a line through the points, with round corners and an arrow head at the end."""
         # When an arrow is straight, two of its points can be the same. We keep one.
@@ -272,11 +289,14 @@ class Canvas:
         self.icon("check" if good else "x", x, y, size * 0.7, "on panel", line=3)
 
     def save(self, path):
-        letters = "".join(f'<path id="{name}" d="{d}"/>' for name, d in self.letters.items())
+        # The letters and the pictures go in the file once, and each use refers to them
+        shared = "".join(f'<path id="{name}" d="{d}"/>' for name, d in self.letters.items())
+        for name in sorted(self.pictures):
+            shared += f'<image id="{name}" width="100" height="100" href="{embedded(name)}"/>'
         path.write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
             f'width="{self.width}" height="{self.height}" role="img">'
             f"<title>{html.escape(self.title)}</title>"
             f"<desc>{html.escape(self.description)}</desc>"
-            f"<defs>{letters}</defs>{''.join(self.shapes)}</svg>\n"
+            f"<defs>{shared}</defs>{''.join(self.shapes)}</svg>\n"
         )

@@ -2,14 +2,14 @@
 
 from canvas import diagram
 from parts import JAPANESE_ORDER, code, question, step, ticket
-from restaurant import chef, client, enchiladas, rider, waiter
+from restaurant import chef, client, enchiladas, other_client, question_marks, waiter
 
 
-def restaurant_scene(c, confused=False):
+def restaurant_scene(c):
     """The kitchen, the waiter and the client, with their names."""
     people = [
         (130, chef, "The kitchen", "the service"),
-        (500, lambda c: waiter(c, confused), "The waiter/waitress", "the API"),
+        (500, waiter, "The waiter/waitress", "the API"),
         (870, client, "You", "the client"),
     ]
     for x, draw, name, job in people:
@@ -24,17 +24,17 @@ def restaurant_scene(c, confused=False):
     1000,
     366,
     "A restaurant works like an API",
-    "A client with a bike helmet, sitting at the table with a fork and a knife, says: Red "
-    "enchiladas, please. The waiter writes Red enchiladas on a ticket and takes it to the kitchen. "
-    "The chef cooks them, and the plate goes back to the waiter, who brings it to the client. The "
-    "kitchen is the service, the waiter or waitress is the API, and you are the client.",
+    "A client sits at a table with the menu, raises a hand and says: Red enchiladas, please. The "
+    "waiter writes Red enchiladas on a ticket and takes it to the kitchen. The chef cooks them, "
+    "and the plate goes back to the waiter, who brings it to the client. The kitchen is the "
+    "service, the waiter or waitress is the API, and you are the client.",
 )
 def restaurant(c):
     restaurant_scene(c)
-    c.arrow((786, 122), (590, 122), color="ink", line=3.5)
-    c.bubble(686, 48, ["“Red enchiladas, please”"], (800, 104))
-    c.arrow((414, 122), (218, 122), color="ink", line=3.5)
-    ticket(c, 314, 66, "Red enchiladas")
+    c.arrow((774, 122), (598, 122), color="ink", line=3.5)
+    c.bubble(716, 46, ["“Red enchiladas, please”"], (840, 106))
+    c.arrow((414, 122), (248, 122), color="ink", line=3.5)
+    ticket(c, 330, 66, "Red enchiladas")
     for x in (314, 686):
         with c.group(x, 232):
             enchiladas(c, steam=True)
@@ -47,15 +47,17 @@ def restaurant(c):
     366,
     "An order that the waiter doesn't understand",
     f"The same client asks for enchiladas in Japanese: {JAPANESE_ORDER} The waiter has three "
-    "question marks over the head, and doesn't write any ticket. The way to the kitchen is crossed "
+    "question marks around the head, and there is no ticket. The way to the kitchen is crossed "
     "out, the chef never receives the order, and no plate comes back.",
 )
 def restaurant_japanese(c):
-    restaurant_scene(c, confused=True)
-    c.arrow((786, 122), (590, 122), color="ink", line=3.5)
-    c.bubble(700, 48, [JAPANESE_ORDER], (800, 104), 16, family="japanese")
-    c.arrow((414, 122), (218, 122), color="edge", line=3.5)
-    c.path("M288 94L342 150M342 94L288 150", None, "red", 8)
+    restaurant_scene(c)
+    with c.group(488, 80):
+        question_marks(c)
+    c.arrow((774, 122), (598, 122), color="ink", line=3.5)
+    c.bubble(722, 46, [JAPANESE_ORDER], (840, 106), 16, family="japanese")
+    c.arrow((414, 122), (248, 122), color="edge", line=3.5)
+    c.path("M304 94L358 150M358 94L304 150", None, "red", 8)
     c.arrow((226, 286), (402, 286), color="edge", line=3.5)
 
 
@@ -146,9 +148,9 @@ def event_loop(c):
             draw(c)
         c.lines(94, y, name, 15, 1.25, align="start", weight=600)
 
-    def arrival(time, y):
-        with c.group(at(time), y, 0.3):
-            rider(c)
+    def arrival(number, y):
+        with c.group(at(arrivals[number]), y, 0.26):
+            other_client(c, number)
 
     arrivals = (0.12, 0.34, 0.56)
     others = {"align": "start", "weight": 600}
@@ -165,8 +167,8 @@ def event_loop(c):
         y = 142 - number * 36
         served = 0.835 + number * 0.065
         bar(198, served - 0.025, served + 0.025, "amber strong")
-        arrival(time, y)
-        c.arrow((at(time) + 24, y), (at(served), y), (at(served), 170), color="red", dash="1 7")
+        arrival(number, y)
+        c.arrow((at(time) + 34, y), (at(served), y), (at(served), 170), color="red", dash="1 7")
 
     c.text(20, 344, "def", 19, 600, "teal text", "start", "code")
     c.text(70, 344, "The waiter gives the order to a cook, and comes back", 18, 600, align="start")
@@ -178,9 +180,9 @@ def event_loop(c):
     bar(462, 0.9, 0.96, "amber strong")
     c.arrow((at(0.03), 487), (at(0.03), 530), (at(0.072), 530), color="ink", corner=10)
     c.arrow((at(0.886), 530), (at(0.93), 530), (at(0.93), 490), color="ink", corner=10)
-    for time in arrivals:
-        arrival(time, 391)
-        c.arrow((at(time), 411), (at(time), 435), color="teal")
+    for number, time in enumerate(arrivals):
+        arrival(number, 386)
+        c.arrow((at(time), 418), (at(time), 435), color="teal")
         bar(462, time - 0.025, time + 0.025, "amber strong")
 
 
