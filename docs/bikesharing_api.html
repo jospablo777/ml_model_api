@@ -307,7 +307,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#an-accesible-inference-system" id="toc-an-accesible-inference-system" class="nav-link active" data-scroll-target="#an-accesible-inference-system">An accesible inference system</a></li>
+  <li><a href="#an-accesible-inference-system" id="toc-an-accesible-inference-system" class="nav-link active" data-scroll-target="#an-accesible-inference-system">An accessible inference system</a></li>
   <li><a href="#an-ml-model-as-a-microservice" id="toc-an-ml-model-as-a-microservice" class="nav-link" data-scroll-target="#an-ml-model-as-a-microservice">An ML model as a microservice</a></li>
   <li><a href="#but-what-is-an-api" id="toc-but-what-is-an-api" class="nav-link" data-scroll-target="#but-what-is-an-api">But what is an API?</a></li>
   <li><a href="#software-engineering-for-data-scientists" id="toc-software-engineering-for-data-scientists" class="nav-link" data-scroll-target="#software-engineering-for-data-scientists">Software engineering for data scientists</a></li>
@@ -316,7 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#problem-we-want-to-solve" id="toc-problem-we-want-to-solve" class="nav-link" data-scroll-target="#problem-we-want-to-solve">Problem we want to solve</a></li>
   <li><a href="#microservice-development" id="toc-microservice-development" class="nav-link" data-scroll-target="#microservice-development">Microservice development</a></li>
   <li><a href="#api-development" id="toc-api-development" class="nav-link" data-scroll-target="#api-development">API development</a></li>
-  <li><a href="#cicd-continuous-integration-continuos-deployment" id="toc-cicd-continuous-integration-continuos-deployment" class="nav-link" data-scroll-target="#cicd-continuous-integration-continuos-deployment">CI/CD (Continuous Integration / Continuos Delivery)</a></li>
+  <li><a href="#cicd-continuous-integration-continuos-deployment" id="toc-cicd-continuous-integration-continuos-deployment" class="nav-link" data-scroll-target="#cicd-continuous-integration-continuos-deployment">CI/CD (Continuous Integration / Continuous Delivery)</a></li>
   <li><a href="#automated-tests" id="toc-automated-tests" class="nav-link" data-scroll-target="#automated-tests">Automated tests</a></li>
   <li><a href="#microservice-up-and-running" id="toc-microservice-up-and-running" class="nav-link" data-scroll-target="#microservice-up-and-running">Microservice up and running</a></li>
   <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">Inference</a></li>
@@ -325,12 +325,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#what-the-client-sends" id="toc-what-the-client-sends" class="nav-link" data-scroll-target="#what-the-client-sends">What the client sends</a></li>
   <li><a href="#why-the-model-says-254" id="toc-why-the-model-says-254" class="nav-link" data-scroll-target="#why-the-model-says-254">Why the model says 254</a></li>
   <li><a href="#when-the-world-changes" id="toc-when-the-world-changes" class="nav-link" data-scroll-target="#when-the-world-changes">When the world changes</a></li>
-  <li><a href="#whats-left" id="toc-whats-left" class="nav-link" data-scroll-target="#whats-left">Whats left?</a></li>
-  <li><a href="#what-we-learned" id="toc-what-we-learned" class="nav-link" data-scroll-target="#what-we-learned">What we learned?</a></li>
+  <li><a href="#whats-left" id="toc-whats-left" class="nav-link" data-scroll-target="#whats-left">What’s left?</a></li>
+  <li><a href="#what-we-learned" id="toc-what-we-learned" class="nav-link" data-scroll-target="#what-we-learned">What did we learn?</a></li>
   <li><a href="#about-the-pondering-guy-in-the-header" id="toc-about-the-pondering-guy-in-the-header" class="nav-link" data-scroll-target="#about-the-pondering-guy-in-the-header">About the pondering guy in the header</a></li>
   <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation">Citation</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
+  
   </ul>
 <div class="quarto-other-links"><h2>More</h2><ul><li><a href="https://github.com/jospablo777/ml_model_api"><i class="bi bi-github"></i>All the code</a></li><li><a href="https://github.com/jospablo777/ml_model_api/issues/new"><i class="bi bi-message-circle"></i>Questions, or an error?</a></li></ul></div></nav>
     </div>
@@ -375,9 +376,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a href="img/pondering_orb_meme.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="img/pondering_orb_meme.png" loading="eager" alt="The meme of the wizard who ponders his orb. The wizard is the client, the orb is the API, and inside of the orb there is some prediction." width="1244" height="600"></a></p>
+<p><a href="img/pondering_orb_meme.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="img/pondering_orb_meme.webp" loading="eager" alt="The meme of the wizard who ponders his orb. The wizard is the client, the orb is the API, and inside of the orb there is some prediction." width="1244" height="600"></a></p>
 <section id="an-accesible-inference-system" class="level2">
-<h2 class="anchored" data-anchor-id="an-accesible-inference-system">An accesible inference system</h2>
+<h2 class="anchored" data-anchor-id="an-accesible-inference-system">An accessible inference system</h2>
 <p>In a fast-paced world, one of the problems we face as data professionals is delivering our data products promptly. Also, distributing them in a manner that doesn’t affect our productivity, for example, manually running a Jupyter Notebook or an R script every time someone needs insights, is awfully unproductive.</p>
 <p>An idea that is not new, is to deliver the “answers” in an automated way, from which the clients can self-serve each time they are in need. After we have a data product, for instance, a predictive model (<em>machine learning</em> if you are into buzzwords), we can make available its capabilities to our stakeholders via a micro service.</p>
 <p>With that in mind, we will use this small tutorial to understand better the building of a production-ready machine learning microservice to predict bike rentals. By the end, you’ll have a better understanding of using FastAPI for API development, Docker for containerization, and GitHub Actions for CI/CD. Whether you’re a data scientist looking to scale your models or a developer exploring microservices, this guide is for you. To take better advantage of this guide, please keep the accompanying <a href="https://github.com/jospablo777/ml_model_api">GitHub repo</a> at hand.</p>
@@ -447,7 +448,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>FastAPI:</strong> a framework to develop APIs with Python. It is easy to learn, and it makes the development of APIs incredibly fast.</li>
 <li><strong>Uvicorn:</strong> an ASGI (Asynchronous Server Gateway Interface) Server. It handles incoming HTTP requests and sends responses. This lightweight server is appropriate for our microservice.</li>
 <li><strong>Docker:</strong> a platform to pack our application into isolated “containers” and make them available to be run in several systems. Perfect to build microservices.</li>
-<li><strong>GitHub Actions:</strong> a CI/CD platform that allows us to automate your development pipelines. We will use them here to automate the software tests and build and push our docker images.</li>
+<li><strong>GitHub Actions:</strong> a CI/CD platform that allows us to automate our development pipelines. We will use it here to automate the software tests and build and push our docker images.</li>
 <li><strong>pytest:</strong> a Python framework to simplify our software testing.</li>
 <li><strong>uv:</strong> the tool that installs Python and our packages. It writes the exact version of each one in <code>uv.lock</code>, so your computer, the tests and the container work with the same ones.</li>
 </ul>
@@ -455,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="lets-get-started" class="level2">
 <h2 class="anchored" data-anchor-id="lets-get-started">Let’s get started</h2>
-<p>We will start with the mandatory xkcd comic that this kind of articles include so we can continue with the tutorial.</p>
+<p>We will start with the mandatory xkcd comic that this kind of article includes so we can continue with the tutorial.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="img/exploits_of_a_mom.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Exploits of a Mom, by xkcd Comics. Available at https://xkcd.com/327/"><img src="img/exploits_of_a_mom.png" loading="lazy" alt="Comic. The school calls a mother because her son broke something in their computers. Did you really name your son Robert'); DROP TABLE Students;-- ? Oh, yes, little Bobby Tables, we call him. They lost the records of the students of this year, and she hopes that they have learned to sanitize their database inputs." width="666" height="205" class="figure-img"></a></p>
@@ -527,7 +528,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>During this tutorial, we will show you some code snippets and indicate the file where the code is located<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. You should then, be able to follow the project’s code, which is available on the <a href="https://github.com/jospablo777/ml_model_api">GitHub repo</a>.</p>
+<p>During this tutorial, we will show you some code snippets and indicate the file where the code is located<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. You should then be able to follow the project’s code, which is available on the <a href="https://github.com/jospablo777/ml_model_api">GitHub repo</a>.</p>
 </div>
 </div>
 <p>After some research and experimentation, we developed a CatBoost model capable of predicting the number of rented bikes at a specific time, given some environmental and temporal conditions. The code that generated the model is next.</p>
@@ -634,7 +635,7 @@ Note
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="3">For <code>hr</code> attribute, we have constraints used for numeric validation. So, <code>ge=0</code> means that the hour has to be greater or equal to 0, while <code>le=23</code> indicates that the hour should be less or equal to 23. So if the user send a request with <code>hr=-1</code> the system will complain and return an error <code>422</code>.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="3">For <code>hr</code> attribute, we have constraints used for numeric validation. So, <code>ge=0</code> means that the hour has to be greater or equal to 0, while <code>le=23</code> indicates that the hour should be less or equal to 23. So if the user sends a request with <code>hr=-1</code> the system will complain and return an error <code>422</code>.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
 <dd>
@@ -642,7 +643,7 @@ Note
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="18" data-code-annotation="5">We have the <code>field_validator</code> decorator<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> to build custom validation logic for a specific field. Besides the already fantastic default capabilities of Pydantic, we can define our custom validations. In this case, we want to be sure that the client will provide only valid values for the <code>season</code> field. CatBoost uses categories as predictors, and it is case sensitive (i.e., <code>"Summer" != "summer</code>). With this extra step, FastAPI will send a custom message to the client, informing that the API expects <code>"Summer"</code> not <code>"summer"</code>.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="18" data-code-annotation="5">We have the <code>field_validator</code> decorator<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> to build custom validation logic for a specific field. Besides the already fantastic default capabilities of Pydantic, we can define our custom validations. In this case, we want to be sure that the client will provide only valid values for the <code>season</code> field. CatBoost uses categories as predictors, and it is case sensitive (i.e., <code>"Summer" != "summer"</code>). With this extra step, FastAPI will send a custom message to the client, informing that the API expects <code>"Summer"</code> not <code>"summer"</code>.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="6">6</dt>
 <dd>
@@ -836,7 +837,7 @@ Note
 <span id="annotated-cell-7-10"><a href="#annotated-cell-7-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="annotated-cell-7-11"><a href="#annotated-cell-7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># --snip--</span></span>
 <span id="annotated-cell-7-12"><a href="#annotated-cell-7-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-7-13"><a href="#annotated-cell-7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Defines a GET endpoin at the root path "/"</span></span>
+<span id="annotated-cell-7-13"><a href="#annotated-cell-7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Defines a GET endpoint at the root path "/"</span></span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-7-14" class="code-annotation-target"><a href="#annotated-cell-7-14" aria-hidden="true" tabindex="-1"></a><span class="at">@app.get</span>(<span class="st">"/"</span>, tags<span class="op">=</span>[<span class="st">"Status"</span>])</span>
 <span id="annotated-cell-7-15"><a href="#annotated-cell-7-15" aria-hidden="true" tabindex="-1"></a><span class="cf">async</span> <span class="kw">def</span> index() <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">str</span>]:</span>
 <span id="annotated-cell-7-16"><a href="#annotated-cell-7-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Returns a simple JSON response with a message</span></span>
@@ -888,7 +889,7 @@ Note
 <li><strong>Validation:</strong> ensures the incoming requests meet the expected format and constraints.</li>
 <li><strong>Data Processing:</strong> transforms input data into a format compatible with the trained CatBoost model.</li>
 <li><strong>Prediction:</strong> uses the model to generate predictions based on the input.</li>
-<li><strong>Response Generation:</strong> uackages the predictions into a JSON response to return to the client.</li>
+<li><strong>Response Generation:</strong> packages the predictions into a JSON response to return to the client.</li>
 </ol>
 <section id="defining-the-predict-endpoint" class="level4">
 <h4 class="anchored" data-anchor-id="defining-the-predict-endpoint">Defining the <code>/predict</code> Endpoint</h4>
@@ -1292,7 +1293,7 @@ Note
 </section>
 </section>
 <section id="cicd-continuous-integration-continuos-deployment" class="level2">
-<h2 class="anchored" data-anchor-id="cicd-continuous-integration-continuos-deployment">CI/CD (Continuous Integration / Continuos Delivery)</h2>
+<h2 class="anchored" data-anchor-id="cicd-continuous-integration-continuos-deployment">CI/CD (Continuous Integration / Continuous Delivery)</h2>
 <p>Continuous Integration (CI) and Continuous Delivery (CD) are essential pillars of modern software development, enabling teams to automate testing, building, and deployment processes. They ensure that every change to the codebase is tested and delivered efficiently.</p>
 <p>Delivery and deployment share their initials, so it’s easy to mix them. With continuous delivery, each change that passes the tests is ready to go out, and a person decides when. With continuous deployment, the change goes out by itself. Martin Fowler explains the difference <a href="https://martinfowler.com/bliki/ContinuousDelivery.html">on his site</a>. Our pipeline ends in Docker Hub, with an image that anybody can run, so what we build here is delivery.</p>
 <p>While I’d love to provide an in-depth introduction to CI/CD here, I highly recommend the excellent tutorial by <a href="https://itskmyoo.medium.com/">Itskmyoo</a>, titled <a href="https://itskmyoo.medium.com/automating-fastapi-project-build-with-github-actions-and-push-to-dockerhub-b4c6df319b2a">Automating FastAPI Project Build with GitHub Actions and Push to DockerHub</a>. It offers a clear, practical guide to setting up CI/CD pipelines for FastAPI projects using GitHub Actions.</p>
@@ -1783,7 +1784,7 @@ Note
 </section>
 <section id="running-the-tests" class="level3">
 <h3 class="anchored" data-anchor-id="running-the-tests">Running the tests</h3>
-<p>Running these tests with pytest is a breeze. You just need to go to the root of the project (in a terminal) and run <code>pytest folder_that_contain_the_tests/</code>. So, let’s run the tests:</p>
+<p>Running these tests with pytest is a breeze. You just need to go to the root of the project (in a terminal) and run <code>pytest folder_that_contains_the_tests/</code>. So, let’s run the tests:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span> tests/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If everything goes well, we will see an output like this in our terminal:</p>
 <div id="tests" class="cell" data-execution_count="8">
@@ -1802,9 +1803,9 @@ tests/test_monitoring.py ......                                                 
 tests/test_training.py .........                                                         [ 86%]
 tests/test_unit.py ...........                                                           [100%]
 
-====================================== 79 passed in 2.98s ======================================</code></pre>
+====================================== 79 passed in 2.87s ======================================</code></pre>
 </div>
-<p>All six set of tests were successful.</p>
+<p>All six sets of tests were successful.</p>
 <p>By running these tests, we gain confidence that the model pipeline is intact and ready for deployment. While further evaluation of the model’s predictions may require additional analysis by data scientists, our automated tests ensure that the system behaves as expected and is free from structural issues. With this foundation, we can now move on to deploying and running the microservice.</p>
 </section>
 </section>
@@ -2572,7 +2573,7 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 </section>
 </section>
 <section id="whats-left" class="level2">
-<h2 class="anchored" data-anchor-id="whats-left">Whats left?</h2>
+<h2 class="anchored" data-anchor-id="whats-left">What’s left?</h2>
 <p>In this project, we only scratched the surface of some of the many software engineering and MLOps practices that can elevate our workflows, improve delivery processes, and increase the value we generate as data professionals. While we covered foundational concepts like API development, containerization, CI/CD, and the life of a model, there’s so much more to explore when it comes to bridging the gap between machine learning and production-ready systems.</p>
 <p>I hope that in future tutorials and practical projects we can deep dive more in MLOps subjects like:</p>
 <ul>
@@ -2584,7 +2585,7 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <p>These practices are at the heart of MLOps and represent the next steps toward creating robust, scalable, and maintainable machine learning systems. Stay tuned for more in-depth tutorials and practical projects that will dive into these topics!</p>
 </section>
 <section id="what-we-learned" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-learned">What we learned?</h2>
+<h2 class="anchored" data-anchor-id="what-we-learned">What did we learn?</h2>
 <p>Wow! That was a lot of information and code to dive into, wasn’t it?</p>
 <p>Throughout this project, we explored the end-to-end process of developing a machine learning microservice. Hopefully, you’ve picked up a few valuable skills and techniques to enhance your workflow as a data professional. Here’s a quick recap of what we covered:</p>
 <ol type="1">
@@ -2632,14 +2633,14 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <p>Also, if you’re in Costa Rica, let’s connect over coffee, tea, or a beer and have a data-filled chat! Feel free to reach out to me on:</p>
 <ul>
 <li>LinkedIn: <a href="https://www.linkedin.com/in/jose-barrantes/">José Pablo Barrantes</a></li>
-<li>BlueSky: <a href="https://bsky.app/profile/doggofan77.bsky.social">doggofan77.bsky.social</a></li>
+<li>Bluesky: <a href="https://bsky.app/profile/doggofan77.bsky.social">doggofan77.bsky.social</a></li>
 </ul>
 <p>Thank you for following along, and happy coding! 🚀</p>
 </section>
 </section>
 <section id="about-the-pondering-guy-in-the-header" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-pondering-guy-in-the-header">About the pondering guy in the header</h2>
-<p>It’s the wizard from “Pondering My Orb.” The art is the work by Angus Mcbride and was featured in a Lord of the Rings game book :) you can check <a href="https://knowyourmeme.com/memes/pondering-my-orb">Know Your Meme</a> for more info/memes.</p>
+<p>It’s the wizard from “Pondering My Orb.” The art is the work by Angus McBride and was featured in a Lord of the Rings game book :) you can check <a href="https://knowyourmeme.com/memes/pondering-my-orb">Know Your Meme</a> for more info/memes.</p>
 </section>
 <section id="citation" class="level2">
 <h2 class="anchored" data-anchor-id="citation">Citation</h2>
@@ -2665,16 +2666,20 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <p>This work was possible thanks to Little Mai, my home office manager. She is always full of support and fresh ideas, a best in class professional—setting the gold standard in both dedication and cuteness. From offering moral support to keeping me on schedule (and occasionally demanding breaks), Little Mai has been an indispensable part of this journey.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="img/Little_Mai.png" class="lightbox" data-gallery="quarto-lightbox-gallery-74" title="Little Mai"><img src="img/Little_Mai.png" loading="lazy" alt="Little Mai, a small cream-colored dog dressed as an elf. She stands on two books, Microservice APIs and Docker Deep Dive, and looks at the camera." width="1080" height="1050" class="figure-img"></a></p>
+<p><a href="img/Little_Mai.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-74" title="Little Mai"><img src="img/Little_Mai.webp" loading="lazy" alt="Little Mai, a small cream-colored dog dressed as an elf. She stands on two books, Microservice APIs and Docker Deep Dive, and looks at the camera." width="1080" height="1050" class="figure-img"></a></p>
 <figcaption>Little Mai</figcaption>
 </figure>
 </div>
-
-
 </section>
 
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section id="reuse" class="level2 appendix"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents">
+
+<p>You can copy and adapt the text, the diagrams and the charts of this article if you say who made them (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>). The code has the <a href="https://github.com/jospablo777/ml_model_api/blob/main/LICENSE">MIT license</a>. The wizard, the comic, the photo of the station and the logos belong to their authors.</p>
+
+
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
 <li id="fn1"><p>This must be how George R. R. Martin feels when foreshadowing a major (traumatic) event in his novels.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
@@ -2686,7 +2691,7 @@ and 2.0.0 has 61.8; it misses -86.5 bikes on average; it has 124 negative predic
 <li id="fn7"><p>エンチラーダをいただけますか？<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn8"><p>A decorator is a function whose intention is to modify the behavior of other functions; it takes the original function and converts it into a different function. Luciano Ramalho does a great job explaining decorators in chapter 9 of his book <a href="https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/">“Fluent Python”</a>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn9"><p>Probably you, as there aren’t many due to budget reasons.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>Love this word. The definition that I like the most is “driving conclusions given some evidence (data).”<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Love this word. The definition that I like the most is “drawing conclusions given some evidence (data).”<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn11"><p>The root mean squared error (RMSE). We square the error of each hour, and at the end we take the square root of the mean, so the result is in bikes again. A few big mistakes count more than many small ones.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn12"><p>A busy hour has bigger errors than a quiet one, so the width of the band can’t be a fixed number of bikes. We measure the errors of the folds with the square root of the rentals, where all the hours have errors of a similar size, and we leave out 5% of them on each side.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn13"><p>With the package <code>holidays</code>, which knows even the ones of a single city. April 16, Emancipation Day, is a holiday in Washington, D.C. and a normal day in the rest of the country.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
