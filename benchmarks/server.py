@@ -5,6 +5,7 @@ its clients are somewhere else.
 """
 
 import os
+import socket
 import subprocess
 import sys
 import time
@@ -16,8 +17,13 @@ from urllib.request import Request, urlopen
 
 import polars as pl
 
-URL = "http://127.0.0.1:8765"
 RESULTS = Path(__file__).with_name("results")
+
+# The system chooses a free port. If we choose one, another program can already have it, and we
+# would measure that program
+with socket.create_server(("127.0.0.1", 0)) as free:
+    PORT = free.getsockname()[1]
+URL = f"http://127.0.0.1:{PORT}"
 
 
 def ask(path: str, body: bytes | None = None) -> float:
@@ -33,7 +39,7 @@ def ask(path: str, body: bytes | None = None) -> float:
 def running(app: str, **environment: str) -> Generator[None]:
     """Start the app, wait until it answers, and stop it at the end."""
     server = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", app, "--port", "8765", "--log-level", "error"],
+        [sys.executable, "-m", "uvicorn", app, "--port", str(PORT), "--log-level", "error"],
         env={**os.environ, **environment},
         stdout=subprocess.DEVNULL,
     )
