@@ -55,12 +55,13 @@ def test_model_with_polars_dataframe():
             "windspeed": [0.2537, 0.19],
         }
     )
-    predictions = ml_model.predict(df)
+    features = df.to_numpy()
+    predictions = ml_model.predict(features)
     assert predictions is not None
     assert isinstance(predictions, np.ndarray)
     assert len(predictions) == 2
-    # CatBoost reads the DataFrame and the array as the same numbers
-    np.testing.assert_allclose(predictions, ml_model.predict(df.to_numpy()))
+    # CatBoost also reads the DataFrame, and it gets the same numbers
+    np.testing.assert_allclose(ml_model.predict(df), predictions)
 
 
 @pytest.fixture(scope="module")

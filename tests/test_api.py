@@ -54,7 +54,19 @@ def test_predict_rentals_single(client):
 # Test the /predict endpoint with multiple rows
 def test_predict_rentals_multiple(client):
     payload = [
-        REQUEST,
+        {
+            "season": "Summer",
+            "mnth": "June",
+            "hr": 14,
+            "holiday": "No",
+            "weekday": "Monday",
+            "workingday": "Yes",
+            "weathersit": 1,
+            "temp": 0.78,
+            "atemp": 0.697,
+            "hum": 0.43,
+            "windspeed": 0.2537,
+        },
         {
             "season": "Summer",
             "mnth": "June",
@@ -98,7 +110,21 @@ def test_the_prototype_can_come_back(client):
 
 # Invalid inputs
 def test_invalid_numeric_values(client):
-    data = [{**REQUEST, "hr": -1, "temp": -0.1}]  # Invalid hour and temp
+    data = [
+        {
+            "season": "Summer",
+            "mnth": "June",
+            "hr": -1,  # Invalid hour
+            "holiday": "No",
+            "weekday": "Monday",
+            "workingday": "Yes",
+            "weathersit": 1,
+            "temp": -0.1,  # Invalid temp
+            "atemp": 0.697,
+            "hum": 0.43,
+            "windspeed": 0.2537,
+        }
+    ]
     response = client.post("/predict", json=data)
     assert response.status_code == 422  # Validation error
 

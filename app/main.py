@@ -22,10 +22,11 @@ app.add_middleware(RequestLog)
 add_error_handlers(app)
 
 
-# Defines a GET endpoint at the root path "/"
+# Defines a GET endpoin at the root path "/"
 @app.get("/", tags=["Status"])
 async def index() -> dict[str, str]:
-    return {"message": "Bike rentals ML predictor (regressor)"}  # A simple JSON response
+    # Returns a simple JSON response with a message
+    return {"message": "Bike rentals ML predictor (regressor)"}
 
 
 app.include_router(predictions.router)

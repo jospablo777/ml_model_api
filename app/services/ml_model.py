@@ -34,7 +34,8 @@ class RentalModel:
         """Predict the rentals of each row, in bikes."""
         # CatBoost puts an unknown year next to the first one, and 2011 had 39% fewer rentals
         known = features.with_columns(pl.col("year").fill_null(self.metadata.last_hour.year))
-        predictions = self.regressor.predict(known.select(self.metadata.features))
+        # CatBoost reads the tables of Polars too, and it takes twice the time
+        predictions = self.regressor.predict(known.select(self.metadata.features).to_numpy())
         # The prototype has some predictions below zero
         return np.clip(predictions, 0, None)
 
