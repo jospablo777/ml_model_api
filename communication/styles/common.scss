@@ -68,7 +68,7 @@ main :not(pre) > code { border-radius: 4px; }
 
 /* The line "Filename: ..." is the title of the code that follows. page.lua gives it this class */
 .file-name {
-  margin: 1.4rem 0 0; padding: 0.42rem 0.9rem; border-radius: 8px 8px 0 0; background: $label-bg;
+  margin: 1.4rem 0 0; padding: 0.42rem 1.2rem; border-radius: 8px 8px 0 0; background: $label-bg;
   font-size: 0.88rem; line-height: 1.5; color: $soft-color;
   p { margin: 0; }
   a, a code { color: $link-color; }

@@ -1293,7 +1293,7 @@ article.check("250", exams["2.0.0"]["rentals"].mean())
 
 With the exam in order of time, the error of the prototype goes up to 128.1 bikes, and the table gets 112.8. We had a model with a thousand trees, a microservice and a container, and we were losing against a spreadsheet.
 
-The prototype had two problems, and the easy questions were hiding both. The first one is the growth. An average hour had 144 rentals in 2011 and 235 in 2012, and the notebook removed the year because we only have two. Without it, both years look the same to the model, and its predictions are 86 bikes below the reality on average. The second one is that 124 of those predictions are negative, and we still don't know how to rent -20 bikes.
+The prototype had two problems, and the easy questions were hiding both. The first one is the growth. An average hour had 144 rentals in 2011 and 235 in 2012, and the notebook removed the year because we only have two. Without it, both years look the same to the model, and its predictions are 86 bikes below the reality on average. The second one is that 124 of those predictions are negative, and we still don't know how to rent −20 bikes.
 
 ### The recipe of version 2.0.0
 
@@ -1648,7 +1648,7 @@ article.check("196", quake["predictions"][0]["rentals"])
 
 ## When the world changes
 
-Our model finished its studies on December 31, 2012, and the city didn't wait for it. Capital Bikeshare publishes [all its trips](https://capitalbikeshare.com/system-data) since 2010, so we can see something that a tutorial almost never shows, the future of its model. We counted the trips of each hour until November 2026, we took the weather from the reports of the airport, and we asked version 2.0.0 for all those hours.
+Our model finished its studies on December 31, 2012, and the city didn't wait for it. Capital Bikeshare publishes [all its trips](https://capitalbikeshare.com/system-data) since 2010, so we can visit the future of our model. We counted the trips of each hour until November 2026, we took the weather from the reports of the airport, and we asked version 2.0.0 for all those hours.
 
 ```{python}
 #| label: months
