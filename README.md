@@ -401,7 +401,7 @@ The notebook saves its model over `predictive_models/catboost_model_19Dec2024.cb
 
 ## Licenses
 
-The code has the [MIT license](LICENSE). The hours of `data/` come from [Bike Sharing](https://doi.org/10.24432/C5W894) (Fanaee-T, 2013), with the license CC BY 4.0. The trips of Capital Bikeshare have [another one](https://capitalbikeshare.com/data-license-agreement) and stay in your computer, so this repo only has our metrics. This project has no relation with Capital Bikeshare.
+The code has the [MIT license](LICENSE). The text, the diagrams and the charts of the article have [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like the hours of `data/`, which come from [Bike Sharing](https://doi.org/10.24432/C5W894) (Fanaee-T, 2013). The trips of Capital Bikeshare have [another one](https://capitalbikeshare.com/data-license-agreement) and stay in your computer, so this repo only has our metrics. This project has no relation with Capital Bikeshare.
 
 ## Citation
 
