@@ -30,6 +30,9 @@ COPY predictive_models predictive_models
 # Without this line the API runs as root, and so does anybody who finds a hole in it
 USER nobody
 
+# Whoever finds the image in Docker Hub can reach its code
+LABEL org.opencontainers.image.source="https://github.com/jospablo777/ml_model_api"
+
 # Expose port 80 for external access
 EXPOSE 80
 

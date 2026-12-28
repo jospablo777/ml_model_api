@@ -17,15 +17,18 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  IMAGE: jospablo777/ml-model-api
+
 jobs:
   test:
-    # Our image exists for two types of processors, so the tests run in both
+    # The packages have different files for each processor, so we test in the two of them
     strategy:
       matrix:
         runner: [ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
 
-    # The owner of an action can move its tag to another code. The hash of a commit never moves
+    # The owner of an action can move its tag to other code. The hash of a commit never moves
     steps:
     - name: Checkout code
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,38 +41,28 @@ jobs:
 
   build:
     needs: test # build job runs only if tests pass
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+        - runner: ubuntu-latest
+          processor: amd64
+        - runner: ubuntu-24.04-arm
+          processor: arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      TAG: ${{ github.sha }}-${{ matrix.processor }}
 
     steps:
     - name: Checkout code
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    # This machine is amd64, and QEMU emulates the arm64 processor
-    - name: Set up QEMU
-      uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+    - name: Build Docker image
+      run: docker build --label org.opencontainers.image.revision=$GITHUB_SHA --tag $IMAGE:$TAG .
 
-    - name: Set up Docker Buildx
-      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+    - name: Start the image and ask it for a prediction
+      run: scripts/smoke_test.sh $IMAGE:$TAG
 
-    - name: Build the image for each processor and test it
-      run: |
-        for processor in amd64 arm64; do
-          docker buildx build --platform linux/$processor --load --tag candidate:$processor .
-          scripts/smoke_test.sh candidate:$processor
-        done
-
-    - name: Choose the tags
-      id: tags
-      uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
-      with:
-        images: jospablo777/ml-model-api
-        flavor: latest=false
-        tags: |
-          type=raw,value=latest,enable={{is_default_branch}}
-          type=semver,pattern={{version}}
-          type=sha
-
-    # A pull request tests the image and stops here. Only main and the versions go to Docker Hub
+    # A pull request finishes here. Only main and the versions go to Docker Hub
     - name: Login to Docker Hub
       if: github.event_name == 'push'
       uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -77,12 +70,28 @@ jobs:
         username: ${{ secrets.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
 
-    # Docker already has the layers of the two images that we tested, so it only uploads them
-    - name: Build and push Docker image
+    - name: Push Docker image
       if: github.event_name == 'push'
-      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      run: docker push $IMAGE:$TAG
+
+  publish:
+    needs: build # `latest` changes when the images of the two processors work
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Login to Docker Hub
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
       with:
-        platforms: linux/amd64,linux/arm64
-        push: true
-        tags: ${{ steps.tags.outputs.tags }}
-        labels: ${{ steps.tags.outputs.labels }}
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+
+    # With one name for the two images, Docker downloads the one of the computer that asks
+    - name: Join the two images
+      run: |
+        case $GITHUB_REF_NAME in
+          main) name=latest ;;
+          v*) name=${GITHUB_REF_NAME#v} ;; # the Git tag v1.0.0 is the image 1.0.0
+        esac
+        docker buildx imagetools create --tag $IMAGE:$name \
+          $IMAGE:$GITHUB_SHA-amd64 $IMAGE:$GITHUB_SHA-arm64
