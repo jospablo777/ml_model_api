@@ -92,7 +92,6 @@ ml_model_api/
 ├── README.md                  # Project documentation
 ├── memory_refresher.sh        # So I don't forget things
 ├── pyproject.toml             # Python dependencies
-├── requirements.txt           # The libraries that trained the prototype
 └── uv.lock                    # The exact version of each dependency
 ```
 
